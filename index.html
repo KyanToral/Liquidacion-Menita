@@ -1,9 +1,9 @@
 <!DOCTYPE html>
-<html lang="es" data-theme="blanco">
+<html lang="es" data-theme="arena">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<script>try{var _t=localStorage.getItem("gasf-theme");if(_t==="navy"||_t==="arena")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
+<script>try{var _t=localStorage.getItem("gasf-theme-liq");if(_t==="navy"||_t==="blanco"||_t==="arena")document.documentElement.setAttribute("data-theme",_t)}catch(e){}</script>
 <title>Liquidación Menita · Santa Fe · Tablero mensual</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -114,7 +114,7 @@ html[data-theme="arena"] .seg button{border-radius:999px}
 .reset{margin-left:auto;border:1px solid var(--border);background:var(--input);color:var(--strong);font:600 12px Inter;padding:7px 14px;border-radius:8px;cursor:pointer}
 html[data-theme="arena"] .reset,html[data-theme="arena"] .btn{border-radius:999px}
 /* KPIs */
-.kpis{display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:18px}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:18px}
 .kpi{border-radius:12px;padding:14px 16px 16px;position:relative;overflow:hidden;box-shadow:var(--shadow);display:flex;flex-direction:column}
 html[data-theme="arena"] .kpi{border-radius:var(--rad)}
 html[data-theme="arena"] .kpi.hl{background:linear-gradient(135deg,rgba(46,156,131,.92),rgba(86,194,166,.80));border-color:rgba(255,255,255,.5)}
@@ -190,7 +190,7 @@ html[data-theme="blanco"] .dn .sg,html[data-theme="arena"] .dn .sg{filter:drop-s
 .lg .p{font:700 21px "Barlow Condensed";color:var(--strong)}
 /* cascada venta -> facturación */
 .wf{display:flex;flex-direction:column;gap:9px}
-.wf .row{display:grid;grid-template-columns:118px 1fr 104px;gap:10px;align-items:center}
+.wf .row{display:grid;grid-template-columns:128px 1fr 104px;gap:10px;align-items:center}
 .wf .nm{font-weight:600;color:var(--strong);font-size:12.5px}
 .wf .nm small{display:block;font-weight:500;color:var(--muted);font-size:10.5px}
 .wf .tr{height:16px;border-radius:5px;background:var(--track);position:relative;overflow:hidden}
@@ -297,6 +297,15 @@ html[data-theme="arena"]{--g-bg:rgba(255,255,255,.34);--g-bd:rgba(255,255,255,.6
 .ctip .h,.ctip tfoot td{border-color:var(--g-bd)}.ctip tfoot td{background:var(--g-ft)}
 .ctip td,.ctip th,.ctip .h b,.tip b,.tip .r span{text-shadow:var(--g-ts)}
 @supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.ctip,.tip{background:var(--tip-bg)}}
+/* filtro financiero */
+.finrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.finp{display:inline-flex;align-items:center;gap:5px;background:var(--seg);border-radius:8px;padding:3px 8px 3px 3px}
+html[data-theme="arena"] .finp{border-radius:999px}
+.finp input{width:62px;border:1px solid var(--border);background:var(--input);color:var(--strong);font:700 12.5px Inter;padding:4px 6px;border-radius:6px;text-align:right}
+html[data-theme="arena"] .finp input{border-radius:999px}
+.finp em{font-style:normal;font-size:11px;color:var(--muted);font-weight:600}
+.finr{font-size:11.5px;color:var(--muted);white-space:nowrap}.finr b{color:var(--strong)}
+.fin.off .finp,.fin.off .finr{opacity:.45}
 /* zoom */
 .chart-lg canvas,.chart-md canvas{cursor:crosshair}
 .zsel{position:absolute;pointer-events:none;z-index:5;background:rgba(52,152,219,.14);border-left:1.5px solid #3498DB;border-right:1.5px solid #3498DB}
@@ -321,7 +330,7 @@ html[data-theme="arena"] .foot{border-radius:var(--rad);-webkit-backdrop-filter:
 .foot b{color:var(--strong)}
 .empty{padding:30px;text-align:center;color:var(--muted)}
 .errbox{display:none;margin-top:14px;background:rgba(192,48,59,.12);border:1px solid rgba(192,48,59,.4);color:var(--dn);border-radius:10px;padding:10px 14px;font-weight:600}
-@media (max-width:1200px){.kpis{grid-template-columns:repeat(3,1fr)}.g3{grid-template-columns:1fr 1fr}.g3 .card:first-child{grid-column:1/-1}.g2{grid-template-columns:1fr}}
+@media (max-width:1200px){.kpis{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:1fr 1fr}.g3 .card:first-child{grid-column:1/-1}.g2{grid-template-columns:1fr}}
 @media (max-width:900px){.dock button span{display:none}.dock button{padding:9px 11px}}
 @media (max-width:720px){.kpi .v{font-size:25px}.kpi .v small{font-size:12px}.hleft{flex-direction:column;align-items:flex-start;gap:12px}.hdiv{display:none}.logo{height:62px;padding:7px 12px;border-radius:12px}.wrap{padding:0 14px 100px}h1{font-size:30px}.kpis{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}.pw{grid-template-columns:1fr}.dn{max-width:200px;margin:0 auto;width:100%}.reset{margin-left:0}.hmeta{text-align:left}.hright{width:100%;justify-content:space-between}.chart-lg{height:300px}.wf .row{grid-template-columns:96px 1fr 88px}
   .dt thead th:first-child,.dt tbody td:first-child,.dt tfoot td:first-child{position:sticky;left:0;z-index:2}.dt tbody td:first-child{background:var(--panel)}.dt thead th:first-child{z-index:3}.fs-ov{padding:0}.fs-box{border-radius:0}}
@@ -343,7 +352,7 @@ html[data-theme="arena"] .foot{border-radius:var(--rad);-webkit-backdrop-filter:
       </div>
       <div class="hright">
         <div class="theme" id="theme"><button data-t="blanco">Blanco</button><button data-t="arena">Arena</button><button data-t="navy">Navy</button></div>
-        <div class="hmeta">Temporada<b id="hTemp">Dic-25 a Nov-26</b><span id="hCorte"></span></div>
+        <div class="hmeta">Ventas dic-25 a nov-26 · frío a dic-26<b id="hTemp">Temporada 2025-2026</b><span id="hCorte"></span></div>
       </div>
     </div>
   </div>
@@ -351,8 +360,11 @@ html[data-theme="arena"] .foot{border-radius:var(--rad);-webkit-backdrop-filter:
 
 <div class="wrap">
   <div class="filters">
-    <div class="fgroup"><label>Mes</label><div class="seg" id="fMes"></div></div>
-    <div class="fgroup"><label>Talla · doble clic = solo esa</label><div class="chips" id="fTalla"></div></div>
+    <div class="fgroup"><label>Mes · clic para elegir uno o varios · doble clic = solo ese</label><div class="seg" id="fMes"></div></div>
+    <div class="fgroup"><label>Talla · clic para elegir una o varias · doble clic = solo esa</label><div class="chips" id="fTalla"></div></div>
+    <div class="fgroup"><label>Flete LM–GDL ($2.10/kg · ago a nov)</label><div class="seg" id="fLm"><button data-v="1" class="on">Incluir</button><button data-v="0">Quitar</button></div></div>
+    <div class="fgroup fin"><label>Precio neto · costo financiero del crédito</label><div class="finrow"><div class="seg" id="fFin"><button data-v="0">Antes de intereses</button><button data-v="1" class="on">Después de intereses</button></div>
+      <span class="finp"><input type="number" id="fTasa" min="0" max="60" step="0.05" value="15.35" title="Tasa anual: TIIE + 8.5 puntos"><em>% anual</em></span><span class="finp"><input type="number" id="fDias" min="0" max="365" step="1" value="40" title="Días de crédito a Menita"><em>días</em></span><span class="finr" id="fFinR"></span></div></div>
     <button class="reset" id="btnReset">↺ Limpiar filtros</button>
   </div>
 
@@ -374,7 +386,7 @@ html[data-theme="arena"] .foot{border-radius:var(--rad);-webkit-backdrop-filter:
       <div class="ch"><div><h2>Precio por talla · mes a mes</h2><p id="pTalla">Precio neto a facturar $/kg por talla (Σ facturación ÷ Σ kg)</p></div>
         <div class="tools"><div class="seg sm" id="tMetric"><button data-v="pn" class="on">Precio neto</button><button data-v="pu">Precio unitario</button><button data-v="kg">Kg vendidos</button></div>
         <span class="zhint"><span>Arrastra para acercar · <b>doble clic</b> para volver</span><button class="zreset" data-z="cTalla">↺ Quitar zoom</button></span><button class="btn" data-fs="bTalla" data-title="Precio por talla · mes a mes">⤢ Ver en grande</button></div></div>
-      <div class="fsb" id="bTalla"><div class="tbar"><div class="fgroup"><label>Tallas en la gráfica · doble clic = solo esa</label><div class="chips" id="tLeg"></div></div><div class="sep"></div><label class="chip on" id="chipAvg" style="--c:#8FA9C2"><i></i>Promedio general</label></div>
+      <div class="fsb" id="bTalla"><div class="tbar"><div class="fgroup"><label>Talla · clic para elegir una o varias · doble clic = solo esa · aplica a todo el tablero</label><div class="chips" id="tLeg"></div></div><div class="sep"></div><label class="chip on" id="chipAvg" style="--c:#8FA9C2"><i></i>Promedio general</label></div>
       <div class="chart-lg"><canvas id="cTalla"></canvas></div><div class="tsum" id="sTalla"></div></div>
     </div>
   </section>
@@ -399,7 +411,7 @@ html[data-theme="arena"] .foot{border-radius:var(--rad);-webkit-backdrop-filter:
 
   <section id="s-inv" class="grid">
     <div class="card">
-      <div class="ch"><div><h2>Inventario vs. ventas por mes</h2><p>Disponible (inventario + nuevos envíos), kg vendidos e inventario al cierre de cada mes</p></div>
+      <div class="ch"><div><h2>Kardex del frío vs. ventas</h2><p id="pInv">Entradas y salidas del almacén de frío (Menita), kg vendidos liquidados y saldo al cierre de cada mes</p></div>
         <div class="tools"><span class="zhint"><span>Arrastra para acercar · <b>doble clic</b> para volver</span><button class="zreset" data-z="cInv">↺ Quitar zoom</button></span><button class="btn" data-fs="bInv" data-title="Inventario vs. ventas por mes">⤢ Ver en grande</button></div></div>
       <div class="fsb" id="bInv"><div class="chart-md"><canvas id="cInv"></canvas></div><div class="tsum" id="sInv"></div></div>
     </div>
@@ -449,7 +461,7 @@ html[data-theme="arena"] .foot{border-radius:var(--rad);-webkit-backdrop-filter:
 <div class="fs-ov" id="fsOv" role="dialog" aria-modal="true"><div class="fs-box"><div class="fs-hd"><div><h3 id="fsTitle"></h3><div class="fs-sub" id="fsSub"></div></div><button class="fs-x" id="fsX" title="Cerrar (Esc)">✕</button></div><div class="fs-bd" id="fsBd"></div></div></div>
 
 <script>
-const DATA={"liq":[["2025-12","21/25",14652,175.068796,73786.8818,0,0,70826.753,0],["2025-12","26/30",1512,165,7614.3711,0,0,7308.9033,0],["2025-12","36/40",3438,155,17313.6295,0,0,16619.0538,0],["2025-12","41/50",15246,150,76778.2419,0,0,73698.1078,0],["2025-12","51/60",1008,142,5076.2474,0,0,4872.6022,0],["2026-01","21/25",24660,175.09927,40646.9926,0,0,120585.0049,0],["2026-01","26/30",24012,167.292354,39578.8965,0,0,117416.3478,0],["2026-01","31/35",7488,160.711538,12342.4445,0,0,36615.5927,0],["2026-01","36/40",15768,156.931507,25990.3398,0,0,77103.9885,0],["2026-01","41/50",19062,151.444759,31419.8286,0,0,93211.3286,0],["2026-01","51/60",3528,143.540816,5815.1902,0,0,17251.5773,0],["2026-02","21/25",12672,182.193182,20887.2137,0,0,63506.4185,0],["2026-02","26/30",17784,169.44332,29313.3056,0,0,89125.4851,0],["2026-02","31/35",10188,165,16792.8451,0,0,51057.7172,0],["2026-02","36/40",20646,158.804708,34030.7303,0,0,103468.554,0],["2026-02","41/50",2016,152,3322.9658,0,0,10103.2939,0],["2026-02","51/60",612,146,1008.7575,0,0,3067.0713,0],["2026-03","30/40",16,120,24.0457,0,0,69.2289,0],["2026-03","21/25",18,168,27.0514,0,0,77.8825,0],["2026-03","31/35",18252,152.204142,27430.0831,0,0,78972.8405,0],["2026-03","36/40",18177,148.319855,27317.3691,0,0,78648.3302,0],["2026-03","41/50",24750,140.333818,37195.6255,0,0,107088.4179,0],["2026-03","51/60",9414,131.087954,14147.8634,0,0,40732.54,0],["2026-04","31/35",5328,149.702703,6421.4256,0,0,22234.5672,0],["2026-04","36/40",23022,141.910086,27746.633,0,0,96074.3632,0],["2026-04","41/50",18324,136.693243,22084.4975,0,0,76468.8833,0],["2026-04","51/60",6174,126.658892,7441.0439,0,0,25765.056,0],["2026-05","31/35",4698,145,4180.5065,0,0,18293.9219,0],["2026-05","36/40",17946,132.219659,15969.2144,0,0,69881.3797,0],["2026-05","41/50",15030,127.061078,13374.4173,0,0,58526.5317,0],["2026-05","51/60",7362,119.789731,6551.0619,0,0,28667.4868,0],["2026-06","36/40",8082,121.478842,4083.9834,0,0,27391.6681,0],["2026-06","41/50",30510,111.036873,15417.2649,0,0,103405.0723,0],["2026-06","51/60",3240,110,1637.2317,0,0,10981.0696,0],["2026-07","36/40",3168,114.715909,608.5348,0,0,10174.8589,0],["2026-07","41/50",23256,106.015614,4467.1985,0,0,74692.7144,0],["2026-08","26/30",3560,131,2567.6081,0,0,11450.3602,0],["2026-08","31/35",2000,120,1442.4764,0,0,6432.7866,0],["2026-08","36/40",2000,113,1442.4764,0,0,6432.7866,0],["2026-08","41/50",54740,106.892948,39480.58,0,0,176065.3701,0],["2026-08","51/60",15500,100.483871,11179.1924,0,0,49854.0964,0],["2026-09","26/30",7080,133.59322,2869.9073,0,9190.2042,23701.673,9060.1193],["2026-09","31/35",22520,120.279751,9128.5751,0,29232.1186,75390.0674,28818.3456],["2026-09","36/40",3888,123.027778,1576.0169,0,5046.824,13015.834,4975.3876],["2026-09","41/50",72120,107.903494,29234.14,0,93615.4704,241435.6864,92290.3679],["2026-09","51/60",11660,102.67753,4726.4292,0,15135.2799,39034.1113,14921.0439],["2026-09","61/70",1000,102,405.3541,0,1298.0514,3347.6939,1279.6779],["2026-09","71/90",1000,95,405.3541,0,1298.0514,3347.6939,1279.6779],["2026-10","26/30",80,200.25,113.1697,0,61.1443,266.4903,100.4513],["2026-10","31/35",2000,132.98,2829.2434,0,1528.6068,6662.258,2511.2826],["2026-10","36/40",7112,116.844769,10060.7895,0,5435.7257,23690.9893,8930.1208],["2026-10","41/50",33260,111.266987,47050.3177,0,25420.7308,110793.3501,41762.6292],["2026-10","51/60",12020,103.043261,17003.7528,0,9186.9268,40040.1704,15092.8083],["2026-10","61/70",480,103,679.0184,0,366.8656,1598.9419,602.7078],["2026-11","26/30",4960,134.572581,3081.9234,0,4721.5492,17096.9879,0],["2026-11","31/35",13456,126.398633,8360.9599,0,12809.1062,46382.4735,0],["2026-11","36/40",42656,120.077598,26504.5412,0,40605.3235,147034.0955,0],["2026-11","41/50",115300,112.542238,71642.2917,0,109756.9815,397436.0281,0],["2026-11","51/60",17500,104.2,10873.7216,0,16658.6919,60322.0337,0],["2026-11","71/90",700,94.571429,434.9489,0,666.3477,2412.8813,0]],"inv":[["2025-12","30/40",16,0,16],["2025-12","21/25",39330,14652,24678],["2025-12","26/30",35244,1512,33732],["2025-12","31/35",30240,0,30240],["2025-12","36/40",105837,3438,102399],["2025-12","41/50",130032,15246,114786],["2025-12","51/60",26208,1008,25200],["2026-01","30/40",16,0,16],["2026-01","21/25",34686,24660,10026],["2026-01","26/30",41796,24012,17784],["2026-01","31/35",41292,7488,33804],["2026-01","36/40",108447,15768,92679],["2026-01","41/50",142938,19062,123876],["2026-01","51/60",40320,3528,36792],["2026-02","30/40",16,0,16],["2026-02","21/25",12690,12672,18],["2026-02","26/30",17784,17784,0],["2026-02","31/35",48816,10188,38628],["2026-02","36/40",101031,20646,80385],["2026-02","41/50",123876,2016,121860],["2026-02","51/60",36792,612,36180],["2026-03","30/40",16,16,0],["2026-03","21/25",18,18,0],["2026-03","31/35",38628,18252,20376],["2026-03","36/40",80385,18177,62208],["2026-03","41/50",121860,24750,97110],["2026-03","51/60",36180,9414,26766],["2026-04","31/35",20376,5328,4698],["2026-04","36/40",62208,23022,29196],["2026-04","41/50",97110,18324,68796],["2026-04","51/60",26766,6174,10602],["2026-05","31/35",4698,4698,0],["2026-05","36/40",29196,17946,11250],["2026-05","41/50",68796,15030,53766],["2026-05","51/60",10602,7362,3240],["2026-06","36/40",11250,8082,3168],["2026-06","41/50",53766,30510,23256],["2026-06","51/60",3240,3240,0],["2026-07","36/40",3168,3168,0],["2026-07","41/50",23256,23256,0],["2026-08","21/25",180,0,180],["2026-08","26/30",9520,3560,5960],["2026-08","31/35",24260,2000,22260],["2026-08","36/40",2000,2000,0],["2026-08","41/50",116760,54740,62020],["2026-08","51/60",38280,15500,22780],["2026-09","21/25",180,0,180],["2026-09","26/30",8740,7080,1660],["2026-09","31/35",25260,22520,2740],["2026-09","36/40",5000,3888,1112],["2026-09","41/50",106400,72120,34280],["2026-09","51/60",40260,11660,28600],["2026-09","61/70",6000,1000,5000],["2026-09","71/90",5006,1000,4006],["2026-10","16/20",20,0,0],["2026-10","21/25",1460,0,1460],["2026-10","26/30",7240,80,7160],["2026-10","31/35",14456,2000,12456],["2026-10","36/40",31856,7112,24744],["2026-10","41/50",95040,33260,61780],["2026-10","51/60",60260,12020,48240],["2026-10","61/70",18040,480,17560],["2026-10","71/90",5646,0,5646],["2026-11","16/20",160,0,160],["2026-11","21/25",8720,0,8720],["2026-11","26/30",18200,4960,13240],["2026-11","31/35",21716,13456,8260],["2026-11","36/40",48564,42656,5908],["2026-11","41/50",188440,115300,73140],["2026-11","51/60",98900,17500,81400],["2026-11","61/70",21800,0,21800],["2026-11","71/90",6566,700,5866]]};
+const DATA={"liq":[["2025-12","21/25",14652,175.068796,73786.8818,0,0,70826.753,0],["2025-12","26/30",1512,165,7614.3711,0,0,7308.9033,0],["2025-12","36/40",3438,155,17313.6295,0,0,16619.0538,0],["2025-12","41/50",15246,150,76778.2419,0,0,73698.1078,0],["2025-12","51/60",1008,142,5076.2474,0,0,4872.6022,0],["2026-01","21/25",24660,175.09927,40646.9926,0,0,120585.0049,0],["2026-01","26/30",24012,167.292354,39578.8965,0,0,117416.3478,0],["2026-01","31/35",7488,160.711538,12342.4445,0,0,36615.5927,0],["2026-01","36/40",15768,156.931507,25990.3398,0,0,77103.9885,0],["2026-01","41/50",19062,151.444759,31419.8286,0,0,93211.3286,0],["2026-01","51/60",3528,143.540816,5815.1902,0,0,17251.5773,0],["2026-02","21/25",12672,182.193182,20887.2137,0,0,63506.4185,0],["2026-02","26/30",17784,169.44332,29313.3056,0,0,89125.4851,0],["2026-02","31/35",10188,165,16792.8451,0,0,51057.7172,0],["2026-02","36/40",20646,158.804708,34030.7303,0,0,103468.554,0],["2026-02","41/50",2016,152,3322.9658,0,0,10103.2939,0],["2026-02","51/60",612,146,1008.7575,0,0,3067.0713,0],["2026-03","30/40",16,120,24.0457,0,0,69.2289,0],["2026-03","21/25",18,168,27.0514,0,0,77.8825,0],["2026-03","31/35",18252,152.204142,27430.0831,0,0,78972.8405,0],["2026-03","36/40",18177,148.319855,27317.3691,0,0,78648.3302,0],["2026-03","41/50",24750,140.333818,37195.6255,0,0,107088.4179,0],["2026-03","51/60",9414,131.087954,14147.8634,0,0,40732.54,0],["2026-04","31/35",5328,149.702703,6421.4256,0,0,22234.5672,0],["2026-04","36/40",23022,141.910086,27746.633,0,0,96074.3632,0],["2026-04","41/50",18324,136.693243,22084.4975,0,0,76468.8833,0],["2026-04","51/60",6174,126.658892,7441.0439,0,0,25765.056,0],["2026-05","31/35",4698,145,4180.5065,0,0,18293.9219,0],["2026-05","36/40",17946,132.219659,15969.2144,0,0,69881.3797,0],["2026-05","41/50",15030,127.061078,13374.4173,0,0,58526.5317,0],["2026-05","51/60",7362,119.789731,6551.0619,0,0,28667.4868,0],["2026-06","36/40",8082,121.478842,4083.9834,0,0,27391.6681,0],["2026-06","41/50",30510,111.036873,15417.2649,0,0,103405.0723,0],["2026-06","51/60",3240,110,1637.2317,0,0,10981.0696,0],["2026-07","36/40",3168,114.715909,608.5348,0,0,10174.8589,0],["2026-07","41/50",23256,106.015614,4467.1985,0,0,74692.7144,0],["2026-08","26/30",3560,131,2567.6081,0,0,11450.3602,0],["2026-08","31/35",2000,120,1442.4764,0,0,6432.7866,0],["2026-08","36/40",2000,113,1442.4764,0,0,6432.7866,0],["2026-08","41/50",54740,106.892948,39480.58,0,0,176065.3701,0],["2026-08","51/60",15500,100.483871,11179.1924,0,0,49854.0964,0],["2026-09","26/30",7080,133.59322,2869.9073,0,9190.2042,23701.673,9060.1193],["2026-09","31/35",22520,120.279751,9128.5751,0,29232.1186,75390.0674,28818.3456],["2026-09","36/40",3888,123.027778,1576.0169,0,5046.824,13015.834,4975.3876],["2026-09","41/50",72120,107.903494,29234.14,0,93615.4704,241435.6864,92290.3679],["2026-09","51/60",11660,102.67753,4726.4292,0,15135.2799,39034.1113,14921.0439],["2026-09","61/70",1000,102,405.3541,0,1298.0514,3347.6939,1279.6779],["2026-09","71/90",1000,95,405.3541,0,1298.0514,3347.6939,1279.6779],["2026-10","26/30",80,200.25,113.1697,0,61.1443,266.4903,100.4513],["2026-10","31/35",2000,132.98,2829.2434,0,1528.6068,6662.258,2511.2826],["2026-10","36/40",7112,116.844769,10060.7895,0,5435.7257,23690.9893,8930.1208],["2026-10","41/50",33260,111.266987,47050.3177,0,25420.7308,110793.3501,41762.6292],["2026-10","51/60",12020,103.043261,17003.7528,0,9186.9268,40040.1704,15092.8083],["2026-10","61/70",480,103,679.0184,0,366.8656,1598.9419,602.7078],["2026-11","26/30",4960,134.572581,3081.9234,0,4721.5492,17096.9879,0],["2026-11","31/35",13456,126.398633,8360.9599,0,12809.1062,46382.4735,0],["2026-11","36/40",42656,120.077598,26504.5412,0,40605.3235,147034.0955,0],["2026-11","41/50",115300,112.542238,71642.2917,0,109756.9815,397436.0281,0],["2026-11","51/60",17500,104.2,10873.7216,0,16658.6919,60322.0337,0],["2026-11","71/90",700,94.571429,434.9489,0,666.3477,2412.8813,0]],"inv":[["2025-12","30/40",16,0,16],["2025-12","21/25",39330,14652,24678],["2025-12","26/30",35244,1512,33732],["2025-12","31/35",30240,0,30240],["2025-12","36/40",105837,3438,102399],["2025-12","41/50",130032,15246,114786],["2025-12","51/60",26208,1008,25200],["2026-01","30/40",16,0,16],["2026-01","21/25",34686,24660,10026],["2026-01","26/30",41796,24012,17784],["2026-01","31/35",41292,7488,33804],["2026-01","36/40",108447,15768,92679],["2026-01","41/50",142938,19062,123876],["2026-01","51/60",40320,3528,36792],["2026-02","30/40",16,0,16],["2026-02","21/25",12690,12672,18],["2026-02","26/30",17784,17784,0],["2026-02","31/35",48816,10188,38628],["2026-02","36/40",101031,20646,80385],["2026-02","41/50",123876,2016,121860],["2026-02","51/60",36792,612,36180],["2026-03","30/40",16,16,0],["2026-03","21/25",18,18,0],["2026-03","31/35",38628,18252,20376],["2026-03","36/40",80385,18177,62208],["2026-03","41/50",121860,24750,97110],["2026-03","51/60",36180,9414,26766],["2026-04","31/35",20376,5328,4698],["2026-04","36/40",62208,23022,29196],["2026-04","41/50",97110,18324,68796],["2026-04","51/60",26766,6174,10602],["2026-05","31/35",4698,4698,0],["2026-05","36/40",29196,17946,11250],["2026-05","41/50",68796,15030,53766],["2026-05","51/60",10602,7362,3240],["2026-06","36/40",11250,8082,3168],["2026-06","41/50",53766,30510,23256],["2026-06","51/60",3240,3240,0],["2026-07","36/40",3168,3168,0],["2026-07","41/50",23256,23256,0],["2026-08","21/25",180,0,180],["2026-08","26/30",9520,3560,5960],["2026-08","31/35",24260,2000,22260],["2026-08","36/40",2000,2000,0],["2026-08","41/50",116760,54740,62020],["2026-08","51/60",38280,15500,22780],["2026-09","21/25",180,0,180],["2026-09","26/30",8740,7080,1660],["2026-09","31/35",25260,22520,2740],["2026-09","36/40",5000,3888,1112],["2026-09","41/50",106400,72120,34280],["2026-09","51/60",40260,11660,28600],["2026-09","61/70",6000,1000,5000],["2026-09","71/90",5006,1000,4006],["2026-10","16/20",20,0,0],["2026-10","21/25",1460,0,1460],["2026-10","26/30",7240,80,7160],["2026-10","31/35",14456,2000,12456],["2026-10","36/40",31856,7112,24744],["2026-10","41/50",95040,33260,61780],["2026-10","51/60",60260,12020,48240],["2026-10","61/70",18040,480,17560],["2026-10","71/90",5646,0,5646],["2026-11","16/20",160,0,160],["2026-11","21/25",8720,0,8720],["2026-11","26/30",18200,4960,13240],["2026-11","31/35",21716,13456,8260],["2026-11","36/40",48564,42656,5908],["2026-11","41/50",188440,115300,73140],["2026-11","51/60",98900,17500,81400],["2026-11","61/70",21800,0,21800],["2026-11","71/90",6566,700,5866]],"frio":[["2025-11",52416,0],["2025-12",314491,35856],["2026-01",78480,94518],["2026-02",26028,63918],["2026-03",0,83155],["2026-04",0,80676],["2026-05",0,48276],["2026-06",0,41832],["2026-07",0,23184],["2026-08",191000,77800],["2026-09",83742,119268],["2026-10",156440,54952],["2026-11",234000,194572],["2026-12",52000,0]]};
 const SRC='liquidación Nov 26 SANTA FE 2026 · BD_LIQUIDACION_MENITA_SANTA_FE_2026.xlsx';
 const MESES=['Ene','Feb','Mar','Abr','May','Jun','Jul','Ago','Sep','Oct','Nov','Dic'];
 const MESL=['Enero','Febrero','Marzo','Abril','Mayo','Junio','Julio','Agosto','Septiembre','Octubre','Noviembre','Diciembre'];
@@ -462,13 +474,20 @@ function lighten(h,k){const n=parseInt(h.slice(1),16);let r=n>>16,g=n>>8&255,b=n
 const TG=t=>[TCOL[t]||'#6B859E',lighten(TCOL[t]||'#6B859E',.38)];
 
 // filas de liquidación: [mes, talla, kg, precio unit, almacenaje, maquila, empaque, comisión, flete]
-const L=DATA.liq.map(r=>{const kg=r[2],pu=r[3],imp=kg*pu,desc=r[4]+r[5]+r[6]+r[7]+r[8];return{m:r[0],t:r[1],kg,pu,imp,alm:r[4],maq:r[5],emp:r[6],com:r[7],fle:r[8],desc,fac:imp-desc}});
+const LMGDL=2.10,LMGDL_DESDE='2026-08';   // flete Los Mochis–Guadalajara por kg vendido desde que el producto está en el frío de GDL
+const L=DATA.liq.map(r=>{const kg=r[2],pu=r[3];return{m:r[0],t:r[1],kg,pu,imp:kg*pu,alm:r[4],maq:r[5],emp:r[6],com:r[7],fle:r[8],f2base:r[0]>=LMGDL_DESDE?kg*LMGDL:0,fl2:0,desc:0,fac:0}});
+const finRate=()=>S.tasa/100*S.dias/360;   // interés simple, base 360 días (convención TIIE)
+function recalc(){const k=finRate();for(const r of L){r.fl2=S.lm?r.f2base:0;const fact=r.imp-(r.alm+r.maq+r.emp+r.com+r.fle+r.fl2);r.fbase=fact;r.ffin=S.fin?fact*k:0;r.desc=r.alm+r.maq+r.emp+r.com+r.fle+r.fl2+r.ffin;r.fac=r.imp-r.desc}}
+const LBL={fac:()=>S.fin?'Total neto desp. intereses':'Total a facturar',pn:()=>S.fin?'Precio neto desp. intereses':'Precio neto a facturar',pnS:()=>S.fin?'Precio neto final':'Precio neto'};
+// kardex del frío: [mes, entradas, salidas]; saldo acumulado
+const FRIO=(()=>{let s=0;return DATA.frio.map(([m,ent,sal])=>{s+=ent-sal;return{m,ent,sal,fin:s}})})();
 const I=DATA.inv.map(r=>({m:r[0],t:r[1],ent:r[2],ven:r[3],fin:r[4]}));
-const MONTHS=[...new Set(L.map(r=>r.m).concat(I.map(r=>r.m)))].sort();
+const MONTHS=[...new Set(L.map(r=>r.m).concat(I.map(r=>r.m),FRIO.map(r=>r.m)))].sort();
+const MSALE=[...new Set(L.map(r=>r.m))].sort();
 const TALLAS=[...new Set(L.map(r=>r.t))].sort(tsort);
 
 const HID=new Set();
-const S={mes:'all',tallas:new Set(TALLAS),tm:'pn',pie:'kg',mx:'pn',avg:true,sortM:{k:'m',d:1},sortD:{k:'m',d:1}};
+const S={ms:new Set(MONTHS),lm:true,fin:true,tasa:15.35,dias:40,tallas:new Set(TALLAS),tm:'pn',pie:'kg',mx:'pn',avg:true,sortM:{k:'m',d:1},sortD:{k:'m',d:1}};
 
 // ---------- formato ----------
 const nf=(v,d=0)=>(+v).toLocaleString('es-MX',{minimumFractionDigits:d,maximumFractionDigits:d});
@@ -479,10 +498,17 @@ const pkg=v=>'$'+nf(v,2);
 const sh=(x,t)=>nf(t?x/t*100:0,1)+'%';
 const escH=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 
-function agg(rows){const a={kg:0,imp:0,alm:0,maq:0,emp:0,com:0,fle:0,desc:0,fac:0,n:rows.length};for(const r of rows)for(const k of ['kg','imp','alm','maq','emp','com','fle','desc','fac'])a[k]+=r[k];a.pu=a.kg?a.imp/a.kg:0;a.pn=a.kg?a.fac/a.kg:0;a.dk=a.kg?a.desc/a.kg:0;return a}
+function agg(rows){const a={kg:0,imp:0,alm:0,maq:0,emp:0,com:0,fle:0,fl2:0,ffin:0,fbase:0,desc:0,fac:0,n:rows.length};for(const r of rows)for(const k of ['kg','imp','alm','maq','emp','com','fle','fl2','ffin','fbase','desc','fac'])a[k]+=r[k];a.pu=a.kg?a.imp/a.kg:0;a.pn=a.kg?a.fac/a.kg:0;a.dk=a.kg?a.desc/a.kg:0;return a}
 function group(rows,fn){const m=new Map();for(const r of rows){const k=fn(r);if(!m.has(k))m.set(k,[]);m.get(k).push(r)}return m}
 const byT=r=>S.tallas.has(r.t);
-const filt=()=>L.filter(r=>byT(r)&&(S.mes==='all'||r.m===S.mes));
+const allM=()=>S.ms.size===MONTHS.length,allT=()=>S.tallas.size===TALLAS.length;
+const selM=()=>MONTHS.filter(m=>S.ms.has(m));
+const lastSel=()=>{const s=selM();return s[s.length-1]};
+const hiM=m=>!allM()&&S.ms.has(m);
+const selTxt=(low)=>{if(allM())return low?'temporada':'Temporada completa';const s=selM();const t=s.length<=3?s.map(mLbl).join(', '):`${mLbl(s[0])} … ${mLbl(s[s.length-1])} (${s.length} meses)`;return s.length===1?(low?mLong(s[0]).toLowerCase():mLong(s[0])):t};
+function pick(set,all,k){if(set.size===all.length)return new Set([k]);const n=new Set(set);if(n.has(k))n.delete(k);else n.add(k);return n.size?n:new Set(all)}
+function toggleMes(m){S.ms=pick(S.ms,MONTHS,m);render()}
+const filt=()=>L.filter(r=>byT(r)&&S.ms.has(r.m));
 const filtT=()=>L.filter(byT);
 const invT=()=>I.filter(byT);
 const tip=document.getElementById('tip');
@@ -501,7 +527,7 @@ function CC(){const t=theme();
   if(t==='navy')return{mu:'#A3B7CC',ln:'rgba(163,183,204,.14)',st:'#E8EFF7',bd:'rgba(163,183,204,.25)',ring:'#11253B',bar:['#1F618D','#3A9BD5'],pu:'#F4B66A',pn:'#4FE0BF',avg:'#8FA9C2',inv:'#5DA9E9',ent:'rgba(93,169,233,.28)',ven:'#1FBF9C'};
   if(t==='arena')return{mu:'#7D776F',ln:'rgba(60,45,30,.10)',st:'#17181A',bd:'rgba(60,45,30,.18)',ring:'#F4EEE6',bar:['#55524E','#1C1C1E'],pu:'#E8603C',pn:'#2E9C83',avg:'#7D776F',inv:'#1C1C1E',ent:'rgba(28,28,30,.14)',ven:'#2E9C83'};
   return{mu:'#6B859E',ln:'#EEF2F7',st:'#1C2B3A',bd:'#D8E3EE',ring:'#FFFFFF',bar:['#2471A3','#3498DB'],pu:'#D97B1A',pn:'#007A68',avg:'#6B859E',inv:'#1F4E79',ent:'rgba(52,152,219,.22)',ven:'#00A88F'}}
-function setTheme(t){if(!['blanco','arena','navy'].includes(t))t='blanco';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('gasf-theme',t)}catch(e){}
+function setTheme(t){if(!['blanco','arena','navy'].includes(t))t='arena';document.documentElement.setAttribute('data-theme',t);try{localStorage.setItem('gasf-theme-liq',t)}catch(e){}
   document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   if(document.getElementById('kpis').children.length)render()}
 document.getElementById('theme').onclick=e=>{const b=e.target.closest('button');if(b)setTheme(b.dataset.t)};
@@ -509,27 +535,35 @@ document.getElementById('theme').onclick=e=>{const b=e.target.closest('button');
 // ---------- filtros ----------
 function buildFilters(){
   const fm=document.getElementById('fMes');
-  fm.innerHTML=[['all','Temporada'],...MONTHS.map(m=>[m,mLbl(m)])].map(([v,l])=>`<button data-v="${v}" class="${S.mes===v?'on':''}">${l}</button>`).join('');
-  fm.onclick=e=>{const b=e.target.closest('button');if(!b)return;S.mes=b.dataset.v;render()};
+  fm.innerHTML=[['__all','Temporada'],...MONTHS.map(m=>[m,mLbl(m)])].map(([v,l])=>`<button data-v="${v}">${l}</button>`).join('');
+  fm.onclick=e=>{const b=e.target.closest('button');if(!b||e.detail>1)return;const k=b.dataset.v;S.ms=k==='__all'?new Set(MONTHS):pick(S.ms,MONTHS,k);render()};
+  fm.ondblclick=e=>{const b=e.target.closest('button');if(!b||b.dataset.v==='__all')return;if(S.ms.size===1&&S.ms.has(b.dataset.v))return;S.ms=new Set([b.dataset.v]);render()};
   const ft=document.getElementById('fTalla');
-  const all=S.tallas.size===TALLAS.length;
-  ft.innerHTML=`<span class="chip all ${all?'on':''}" data-k="__all"><i></i>Todas</span>`+TALLAS.map(t=>`<span class="chip ${S.tallas.has(t)&&!all?'on':''}${all?' on':''}" data-k="${t}" style="--c:${TCOL[t]}"><i></i>${t}</span>`).join('');
-  let tmr=null;
-  ft.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const k=c.dataset.k;clearTimeout(tmr);if(e.detail>1)return;
-    tmr=setTimeout(()=>{if(k==='__all')S.tallas=new Set(TALLAS);
-      else if(S.tallas.has(k)){if(S.tallas.size>1)S.tallas.delete(k)}else S.tallas.add(k);
-      HID.clear();render()},230)};
-  ft.ondblclick=e=>{const c=e.target.closest('.chip');clearTimeout(tmr);if(!c||c.dataset.k==='__all')return;S.tallas=new Set([c.dataset.k]);HID.clear();render()};
+  ft.innerHTML=`<span class="chip all" data-k="__all"><i></i>Todas</span>`+TALLAS.map(t=>`<span class="chip" data-k="${t}" style="--c:${TCOL[t]}"><i></i>${t}</span>`).join('');
+  ft.onclick=e=>{const c=e.target.closest('.chip');if(!c||e.detail>1)return;const k=c.dataset.k;S.tallas=k==='__all'?new Set(TALLAS):pick(S.tallas,TALLAS,k);HID.clear();render()};
+  ft.ondblclick=e=>{const c=e.target.closest('.chip');if(!c||c.dataset.k==='__all')return;if(S.tallas.size===1&&S.tallas.has(c.dataset.k))return;S.tallas=new Set([c.dataset.k]);HID.clear();render()};
+  document.getElementById('fLm').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.lm=b.dataset.v==='1';recalc();render()};
+  document.getElementById('fFin').onclick=e=>{const b=e.target.closest('button');if(!b)return;S.fin=b.dataset.v==='1';recalc();render()};
+  const num=(id,key,lo,hi,int)=>{const el=document.getElementById(id);
+    el.oninput=()=>{try{let v=parseFloat(el.value);if(isNaN(v)||v<lo||v>hi){el.style.borderColor='#C0303B';el.title=`Valor entre ${lo} y ${hi}`;return}
+      if(int)v=Math.round(v);el.style.borderColor='';el.title='';if(v===S[key])return;S[key]=v;recalc();render()}catch(e){console.error('[Costo financiero]',e);errBox('No se pudo recalcular el costo financiero: '+e.message)}};
+    el.onblur=()=>{el.style.borderColor='';el.title='';el.value=S[key]}};   // al salir, si quedó vacío o inválido, regresa al último valor bueno
+  num('fTasa','tasa',0,60,false);num('fDias','dias',0,365,true);
 }
 function syncFilters(){
-  document.querySelectorAll('#fMes button').forEach(b=>b.classList.toggle('on',b.dataset.v===S.mes));
-  const all=S.tallas.size===TALLAS.length;
-  document.querySelectorAll('#fTalla .chip').forEach(c=>c.classList.toggle('on',c.dataset.k==='__all'?all:S.tallas.has(c.dataset.k)));
+  const am=allM(),at=allT();
+  document.querySelectorAll('#fMes button').forEach(b=>b.classList.toggle('on',b.dataset.v==='__all'?am:(!am&&S.ms.has(b.dataset.v))));
+  document.querySelectorAll('#fTalla .chip').forEach(c=>c.classList.toggle('on',c.dataset.k==='__all'?at:(!at&&S.tallas.has(c.dataset.k))));
+  document.querySelectorAll('#fLm button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===S.lm));
+  document.querySelectorAll('#fFin button').forEach(b=>b.classList.toggle('on',(b.dataset.v==='1')===S.fin));
+  document.querySelector('.fgroup.fin').classList.toggle('off',!S.fin);
+  if(document.activeElement.id!=='fTasa')document.getElementById('fTasa').value=S.tasa;if(document.activeElement.id!=='fDias')document.getElementById('fDias').value=S.dias;
+  document.getElementById('fFinR').innerHTML=`= <b>${nf(finRate()*100,3)}%</b> del facturado`;
 }
-document.getElementById('btnReset').onclick=()=>{HID.clear();Object.keys(Z).forEach(k=>delete Z[k]);Object.assign(S,{mes:'all',tallas:new Set(TALLAS),tm:'pn',pie:'kg',mx:'pn',avg:true});
+document.getElementById('btnReset').onclick=()=>{HID.clear();Object.keys(Z).forEach(k=>delete Z[k]);Object.assign(S,{ms:new Set(MONTHS),lm:true,fin:true,tasa:15.35,dias:40,tallas:new Set(TALLAS),tm:'pn',pie:'kg',mx:'pn',avg:true});recalc();
   ['tMetric','mxMetric'].forEach(id=>document.querySelectorAll('#'+id+' button').forEach(b=>b.classList.toggle('on',b.dataset.v==='pn')));
   document.querySelectorAll('#pieMetric button').forEach(b=>b.classList.toggle('on',b.dataset.v==='kg'));document.getElementById('chipAvg').classList.add('on');render()};
-const fTxt=()=>{const t=S.tallas.size===TALLAS.length?'Todas las tallas':[...S.tallas].sort(tsort).join(', ');return (S.mes==='all'?'Temporada dic-25 a nov-26':mLong(S.mes))+' · '+t};
+const fTxt=()=>{const t=allT()?'Todas las tallas':[...S.tallas].sort(tsort).join(', ');return selTxt()+' · '+t+(S.lm?'':' · sin flete LM–GDL')+(S.fin?` · después de intereses ${nf(S.tasa,2)}% ${S.dias} días`:' · antes de intereses')};
 
 // ---------- KPIs ----------
 function spark(series,fmt,color,hiIdx){
@@ -548,36 +582,52 @@ function spark(series,fmt,color,hiIdx){
 }
 const tb=(d,fmt,txt,inv)=>{const good=inv?d<=0:d>=0;return `<span class="bdg ${Math.abs(d)<1e-9?'b-n':good?'b-up':'b-dn'}">${d>=0?'▲':'▼'} ${fmt(d)}</span><span class="bdt">${txt}</span>`};
 const sg=(d,u,dec,pre='')=>(d>=0?'+':'−')+pre+nf(Math.abs(d),dec)+u;
-function invFin(m){return invT().filter(r=>r.m===m).reduce((s,r)=>s+r.fin,0)}
+// kardex por mes: con todas las tallas = frío (Menita); con tallas filtradas = inventario por talla de la liquidación
+function kardex(){
+  const g=group(filtT(),r=>r.m),ven=m=>agg(g.get(m)||[]).kg;
+  if(allT())return MONTHS.map(m=>{const f=FRIO.find(x=>x.m===m);return f?{m,ent:f.ent,sal:f.sal,ven:ven(m),fin:f.fin,src:'frio'}:{m,ent:null,sal:null,ven:ven(m),fin:null,src:null}});
+  const gi=group(I.filter(byT),r=>r.m);let prev=null;
+  return MONTHS.map(m=>{const rs=gi.get(m);if(!rs){return{m,ent:null,sal:null,ven:ven(m),fin:null,src:null}}
+    const disp=rs.reduce((s,r)=>s+r.ent,0),v=rs.reduce((s,r)=>s+r.ven,0),fin=rs.reduce((s,r)=>s+r.fin,0);
+    const o={m,ent:disp-(prev||0),sal:v,ven:ven(m),fin,src:'liq'};prev=fin;return o});
+}
+function finAt(KX,m){let i=MONTHS.indexOf(m);while(i>=0&&KX[i].fin==null)i--;return i>=0?KX[i]:null}
 function kpis(rows){
-  const el=document.getElementById('kpis'),a=agg(rows);
-  const none=!rows.length;
+  const el=document.getElementById('kpis'),a=agg(rows),none=!rows.length,KX=kardex();
   const gm=group(filtT(),r=>r.m),M=MONTHS.map(m=>({m,lbl:mLong(m),...agg(gm.get(m)||[])}));
-  const ref=S.mes==='all'?MONTHS[MONTHS.length-1]:S.mes,ri=MONTHS.indexOf(ref);
+  const sel=selM(),selSale=sel.filter(m=>M[MONTHS.indexOf(m)].kg);
+  const ref=selSale.length?selSale[selSale.length-1]:sel[sel.length-1],ri=MONTHS.indexOf(ref);
   let pi=ri-1;while(pi>=0&&!M[pi].kg)pi--;
-  const C=M[ri],P=pi>=0?M[pi]:null,vs=P?'vs '+MESES[+P.m.slice(5)-1]:'';
-  const hi=S.mes==='all'?null:ri;
+  const C=M[ri],P=pi>=0&&C.kg?M[pi]:null;
+  const cmp=P?`${mLbl(C.m)} vs ${MESES[+P.m.slice(5)-1]}`:'';
+  const hi=allM()?null:MONTHS.indexOf(lastSel());
   const ser=f=>M.map(x=>({v:f(x),lbl:x.lbl}));
-  const ivm=S.mes==='all'?MONTHS[MONTHS.length-1]:S.mes,iv=invFin(ivm),ivp=ri>0?invFin(MONTHS[ri-1]):null;
-  const pre=S.mes==='all'?mLbl(ref)+' ':'';
+  const kxS=KX.filter(x=>S.ms.has(x.m));
+  const ent=kxS.reduce((s,x)=>s+(x.ent||0),0);
+  const salF=allT()?kxS.reduce((s,x)=>s+(x.sal||0),0):null,venS=kxS.reduce((s,x)=>s+(x.sal!=null?x.ven:0),0),sinLiq=salF==null?null:salF-venS;
+  const lm=lastSel(),ivx=finAt(KX,lm),iv=ivx?ivx.fin:null,ivi=ivx?MONTHS.indexOf(ivx.m):-1,ivp=ivi>0?finAt(KX,MONTHS[ivi-1]):null;
   const K=[
-    {l:'Kg vendidos',v:kgf(a.kg),u:'kg',s:S.mes==='all'?`${nf(a.kg/1000,1)} ton en ${M.filter(x=>x.kg).length} meses`:`${nf(a.kg/1000,1)} ton · ${sh(a.kg,agg(filtT()).kg)} de la temporada`,c:'#3498DB',
-      sp:spark(ser(x=>x.kg),v=>kgf(v)+' kg','#3498DB',hi),bot:P&&!none?tb(C.kg-P.kg,d=>sg(d,' kg',0),pre+vs):''},
+    {l:'Kg vendidos',v:kgf(a.kg),u:'kg',s:`${nf(a.kg/1000,1)} ton liquidadas${allM()?' en '+M.filter(x=>x.kg).length+' meses':' · '+sh(a.kg,agg(filtT()).kg)+' de la temporada'}`,c:'#3498DB',
+      sp:spark(ser(x=>x.kg),v=>kgf(v)+' kg','#3498DB',hi),bot:P&&!none?tb(C.kg-P.kg,d=>sg(d,' kg',0),cmp):''},
     {l:'Importe de venta',v:moneyM(a.imp),u:'',s:`${new Set(rows.map(r=>r.t)).size} tallas vendidas`,c:'#00C9A7',
-      sp:spark(ser(x=>x.imp),v=>moneyM(v),'#00C9A7',hi),bot:P&&!none?tb(C.imp-P.imp,d=>(d>=0?'+':'−')+moneyM(Math.abs(d)),pre+vs):''},
+      sp:spark(ser(x=>x.imp),v=>moneyM(v),'#00C9A7',hi),bot:P&&!none?tb(C.imp-P.imp,d=>(d>=0?'+':'−')+moneyM(Math.abs(d)),cmp):''},
     {l:'Precio unitario prom.',v:none?'—':pkg(a.pu),u:none?'':'/kg',s:'Σ importe de venta ÷ Σ kg',c:'#D97B1A',
-      sp:spark(ser(x=>x.pu),v=>pkg(v)+'/kg','#F2A65A',hi),bot:P&&!none?tb(C.pu-P.pu,d=>sg(d,'',2,'$'),pre+vs):''},
-    {l:'Precio neto a facturar',v:none?'—':pkg(a.pn),u:none?'':'/kg',s:none?'Sin ventas en la selección':`Descuento ${pkg(a.dk)}/kg (${sh(a.desc,a.imp)} de la venta)`,c:'#007A68',hl:1,
-      sp:spark(ser(x=>x.pn),v=>pkg(v)+'/kg','#00C9A7',hi),bot:P&&!none?tb(C.pn-P.pn,d=>sg(d,'',2,'$'),pre+vs):''},
-    {l:'Total a facturar',v:moneyM(a.fac),u:'',s:`Descuentos ${moneyM(a.desc)}`,c:'#1F4E79',
-      sp:spark(ser(x=>x.fac),v=>moneyM(v),'#5DA9E9',hi),bot:P&&!none?tb(C.fac-P.fac,d=>(d>=0?'+':'−')+moneyM(Math.abs(d)),pre+vs):''},
-    {l:'Inventario al cierre',v:kgf(iv),u:'kg',s:`Cierre de ${mLong(ivm).toLowerCase()}`,c:'#8B6FC0',
-      sp:spark(MONTHS.map(m=>({v:invFin(m),lbl:mLong(m)})),v=>kgf(v)+' kg','#A78BFA',hi),bot:ivp!=null?tb(iv-ivp,d=>sg(d,' kg',0),'vs cierre '+MESES[+MONTHS[ri-1].slice(5)-1]):''}];
+      sp:spark(ser(x=>x.pu),v=>pkg(v)+'/kg','#F2A65A',hi),bot:P&&!none?tb(C.pu-P.pu,d=>sg(d,'',2,'$'),cmp):''},
+    {l:LBL.pn(),v:none?'—':pkg(a.pn),u:none?'':'/kg',s:none?'Sin ventas en la selección':(S.fin?`Antes de intereses ${pkg(a.fbase/a.kg)} · interés −${pkg(a.ffin/a.kg)}/kg`:`Descuento ${pkg(a.dk)}/kg${S.lm?(a.fl2?' · incl. flete LM–GDL':''):' · sin flete LM–GDL'}`),c:'#007A68',hl:1,
+      sp:spark(ser(x=>x.pn),v=>pkg(v)+'/kg','#00C9A7',hi),bot:P&&!none?tb(C.pn-P.pn,d=>sg(d,'',2,'$'),cmp):''},
+    {l:LBL.fac(),v:moneyM(a.fac),u:'',s:S.fin?`Facturado ${moneyM(a.fbase)} · costo financiero −${moneyM(a.ffin)}`:`Descuentos ${moneyM(a.desc)}${a.fl2?' (flete LM–GDL '+moneyM(a.fl2)+')':''}`,c:'#1F4E79',
+      sp:spark(ser(x=>x.fac),v=>moneyM(v),'#5DA9E9',hi),bot:P&&!none?tb(C.fac-P.fac,d=>(d>=0?'+':'−')+moneyM(Math.abs(d)),cmp):''},
+    {l:'Entradas al frío',v:kgf(ent),u:'kg',s:allT()?(allM()?'Incluye inventario inicial nov-25 y envíos de dic-26':`${nf(ent/1000,1)} ton en ${selTxt(true)}`):'Por talla según la liquidación',c:'#1A6EA8',
+      sp:spark(KX.map(x=>({v:x.ent||0,lbl:mLong(x.m)})),v=>kgf(v)+' kg','#5DA9E9',hi),bot:''},
+    {l:'Salidas sin liquidar',v:sinLiq==null?'—':kgf(sinLiq),u:sinLiq==null?'':'kg',s:sinLiq==null?'Solo con todas las tallas (el frío no separa por talla)':`Salieron del frío: ${kgf(salF)} · liquidados: ${kgf(venS)}`,c:'#C0303B',
+      sp:allT()?spark(KX.map(x=>({v:x.sal==null?0:x.sal-x.ven,lbl:mLong(x.m)})),v=>kgf(v)+' kg','#E8606A',hi):null,
+      bot:sinLiq&&allM()?`<span class="bdg b-dn">40,320 kg</span><span class="bdt">salida del 1-abr sin venta</span>`:''},
+    {l:'Inventario al cierre',v:iv==null?'—':kgf(iv),u:iv==null?'':'kg',s:ivx?`Cierre de ${mLong(ivx.m).toLowerCase()}${ivx.src==='frio'?' · kardex del frío':' · liquidación por talla'}`:'Sin dato',c:'#8B6FC0',
+      sp:spark(KX.map(x=>({v:x.fin||0,lbl:mLong(x.m)})),v=>kgf(v)+' kg','#A78BFA',hi),bot:ivp&&iv!=null?tb(iv-ivp.fin,d=>sg(d,' kg',0),'vs cierre '+MESES[+ivp.m.slice(5)-1]):''}];
   el.innerHTML=K.map(k=>`<div class="kpi${k.hl?' hl':''}" style="--a:${k.c}"><div class="l">${k.l}</div><div class="v">${k.v}${k.u?`<small>${k.u}</small>`:''}</div><div class="s">${k.s}</div>${k.sp?k.sp.html:''}${k.bot?`<div class="bot">${k.bot}</div>`:''}</div>`).join('');
   [...el.children].forEach((c,i)=>K[i].sp&&K[i].sp.bind(c));
-  document.getElementById('kpiNote').innerHTML=(none?'<b>Sin ventas</b> para el mes / tallas seleccionadas. ':'')+(S.mes==='all'
-    ?`Indicadores de toda la temporada. Las flechas comparan <b>${mLong(ref)}</b> contra ${P?'<b>'+mLong(P.m)+'</b>':'—'}. Las minigráficas muestran los 12 meses (pasa el cursor para ver cada mes).`
-    :`Indicadores de <b>${mLong(S.mes)}</b>${P?' comparados contra <b>'+mLong(P.m)+'</b>':''}. El punto de la minigráfica marca el mes seleccionado.`);
+  document.getElementById('kpiNote').innerHTML=(none?'<b>Sin ventas</b> para el mes / tallas seleccionadas. ':'')+
+    `Indicadores de <b>${selTxt()}</b>. ${P?`Las flechas comparan <b>${mLong(C.m)}</b> contra <b>${mLong(P.m)}</b>. `:''}Las minigráficas muestran todos los meses (pasa el cursor para ver cada uno).`;
 }
 
 // ---------- Chart.js helpers ----------
@@ -600,7 +650,7 @@ const bandPlugin={id:'band',beforeDatasetsDraw(ch){try{const act=ch.getActiveEle
   const step=Math.abs(nb!=null?nb-x:pb!=null?x-pb:ar.right-ar.left),w=step*.86;if(x<ar.left-1||x>ar.right+1)return;
   const th=theme(),col=th==='navy'?'rgba(143,169,194,.12)':th==='arena'?'rgba(60,45,30,.08)':'rgba(31,78,121,.075)';
   const c=ch.ctx;c.save();c.beginPath();c.rect(ar.left,ar.top,ar.right-ar.left,ar.bottom-ar.top);c.clip();c.fillStyle=col;rr(c,x-w/2,ar.top,w,ar.bottom-ar.top,8);c.fill();c.restore()}catch(e){console.error('[Sombreado]',e)}}};
-function baseOpts(extra={}){const cc=CC();return Object.assign({maintainAspectRatio:false,animation:{duration:280},transitions:{active:{animation:{duration:0}}},hover:{mode:'index',intersect:false},interaction:{mode:'index',intersect:false},
+function baseOpts(extra={}){const cc=CC();return Object.assign({maintainAspectRatio:false,animation:{duration:160},transitions:{active:{animation:{duration:0}}},hover:{mode:'index',intersect:false},interaction:{mode:'index',intersect:false},
   plugins:{legend:{display:true,position:'top',align:'end',labels:{color:cc.st,usePointStyle:true,pointStyle:'circle',boxWidth:8,boxHeight:8,font:{family:'Inter',size:11.5,weight:'500'}}},tooltip:{enabled:false}}},extra)}
 function axisX(){const cc=CC();return{grid:{display:false},ticks:{color:cc.mu,font:{family:'Inter',size:11}},border:{color:cc.bd}}}
 function axisY(title,cb,pos='left',grid=true){const cc=CC();return{position:pos,grid:{display:grid,color:cc.ln},border:{display:false},ticks:{color:cc.mu,font:{family:'Inter',size:11},callback:cb},title:{display:!!title,text:title,color:cc.mu,font:{family:'Inter',size:11,weight:'600'}}}}
@@ -619,7 +669,7 @@ function bindZoom(cv){if(cv.$zb)return;cv.$zb=1;const box=cv.parentNode,id=cv.id
       i0=Math.max(0,i0);i1=Math.min(MONTHS.length-1,i1);if(i1-i0>=1){Z[cv.id]=[i0,i1];applyZoom(ch);ch.update('none')}ch.$dragged=true;setTimeout(()=>ch.$dragged=false,60)}
     x0=null};
   on('mouseup',end);on('mouseleave',e=>{if(x0!=null)end(e);const c2=C();if(c2){c2.setActiveElements([]);c2.update('none')}const t=box.querySelector('.ctip');if(t)t.style.opacity=0});
-  on('dblclick',()=>{const ch=C();if(!ch)return;clearTimeout(ch.$clk);delete Z[id];applyZoom(ch);ch.update('none')});}
+  on('dblclick',()=>{const ch=C();if(!ch)return;clearTimeout(ch.$clk);if(ch.$undo&&performance.now()-ch.$undo.t<600){S.ms=ch.$undo.ms;ch.$undo=null;render()}delete Z[id];applyZoom(ch);ch.update('none')});}
 function mkChart(id,cfg){let ch=charts[id];if(ch)ch.$ver=(ch.$ver||0)+1;
   if(ch&&ch.$type===(cfg.type||'bar')&&ch.data.datasets.length===cfg.data.datasets.length){ch.data.labels=cfg.data.labels;
     cfg.data.datasets.forEach((d,i)=>{const o=ch.data.datasets[i];if(o&&o.label===d.label){for(const k of Object.keys(o))if(!(k in d)&&k!=='_meta')delete o[k];Object.assign(o,d)}else ch.data.datasets[i]=d});
@@ -643,25 +693,26 @@ function extTip(build){return function(ctx){try{
 function renderMes(){
   if(!HAS_CHART){document.getElementById('bMes').innerHTML='<div class="empty">No se pudo cargar la librería de gráficas.</div>';return}
   const cc=CC(),gm=group(filtT(),r=>r.m),M=MONTHS.map(m=>({m,...agg(gm.get(m)||[])}));
-  const on=i=>S.mes==='all'||MONTHS[i]===S.mes;
+  const on=i=>allM()||S.ms.has(MONTHS[i]);
   const ch=mkChart('cMes',{data:{labels:MONTHS.map(mLbl),datasets:[
       {type:'line',label:'Precio unitario',data:M.map(x=>x.kg?+x.pu.toFixed(2):null),yAxisID:'y1',borderColor:cc.pu,backgroundColor:cc.pu,borderWidth:2.5,tension:.3,pointRadius:4,pointHoverRadius:7,pointBorderColor:cc.ring,pointBorderWidth:1.5,spanGaps:true,order:1,fmtV:v=>'$'+nf(v,2)},
       {type:'line',label:'Precio neto',lblBelow:true,data:M.map(x=>x.kg?+x.pn.toFixed(2):null),yAxisID:'y1',borderColor:cc.pn,backgroundColor:cc.pn,borderWidth:2.5,tension:.3,pointRadius:4,pointHoverRadius:7,pointBorderColor:cc.ring,pointBorderWidth:1.5,spanGaps:true,order:0,fmtV:v=>'$'+nf(v,2)},
       {type:'bar',label:'Kg vendidos',data:M.map(x=>x.kg),yAxisID:'y',order:2,borderRadius:8,maxBarThickness:46,
         backgroundColor:c=>{const {chart}=c,ar=chart.chartArea;if(!ar)return cc.bar[1];const g=chart.ctx.createLinearGradient(0,ar.bottom,0,ar.top);const a=on(c.dataIndex)?1:.28;g.addColorStop(0,hexA(cc.bar[0],a));g.addColorStop(1,hexA(cc.bar[1],a));return g},fmtV:v=>nf(v/1000,1)+' t'}]},
     options:baseOpts({scales:{x:axisX(),y:axisY('Kg vendidos',v=>nf(v/1000,0)+' t'),y1:axisY('$/kg',v=>'$'+v,'right',false)},
-      plugins:{...baseOpts().plugins,tooltip:{enabled:false,external:extTip(i=>{const x=M[i];if(!x.kg)return `<div class="h"><b>${mLong(x.m)}</b><span>Sin venta</span></div>`;
+      plugins:{...baseOpts().plugins,tooltip:{enabled:false,external:extTip(i=>{const x=M[i];if(!x.kg)return `<div class="h"><b>${mLong(x.m)}</b><span>Sin venta liquidada</span></div>`;
         return `<div class="h"><b>${mLong(x.m)}</b><span>Liquidación del mes</span></div><table><tbody>
         <tr><td><i style="background:${cc.bar[1]}"></i>Kg vendidos</td><td class="pk">${kgf(x.kg)}</td></tr>
         <tr><td><i style="background:${cc.pu}"></i>Precio unitario</td><td class="pk">${pkg(x.pu)}</td></tr>
         <tr><td><i style="background:${cc.pn}"></i>Precio neto</td><td class="pk">${pkg(x.pn)}</td></tr>
-        <tr><td class="mu">Descuento por kg</td><td class="mu">${pkg(x.dk)}</td></tr>
+        <tr><td class="mu">Descuento por kg</td><td class="mu">${pkg(x.dk)}</td></tr>${x.fl2?`<tr><td class="mu">· flete LM–GDL</td><td class="mu">${pkg(x.fl2/x.kg)}</td></tr>`:''}
         <tr><td class="mu">Importe de venta</td><td class="mu">${money(x.imp)}</td></tr></tbody>
-        <tfoot><tr><td>Total a facturar</td><td>${money(x.fac)}</td></tr></tfoot></table>`})}},
-      onClick:(e,els,c)=>{if(c.$dragged||!els.length)return;clearTimeout(c.$clk);if(e.native&&e.native.detail>1)return;const m=MONTHS[els[0].index];c.$clk=setTimeout(()=>{S.mes=S.mes===m?'all':m;render()},280)}}),plugins:[bandPlugin,valPlugin]});
+        ${x.ffin?`<tr><td class="mu">· costo financiero</td><td class="mu">${pkg(x.ffin/x.kg)}</td></tr>`:''}
+        <tfoot><tr><td>${LBL.fac()}</td><td>${money(x.fac)}</td></tr></tfoot></table>`})}},
+      onClick:(e,els,c)=>{if(c.$dragged||!els.length)return;clearTimeout(c.$clk);if(e.native&&e.native.detail>1)return;c.$undo=null;const m=MONTHS[els[0].index];c.$clk=setTimeout(()=>{c.$undo={ms:new Set(S.ms),t:performance.now()};toggleMes(m)},150)}}),plugins:[bandPlugin,valPlugin]});
   const a=agg(filtT()),mx=M.filter(x=>x.kg).sort((p,q)=>q.kg-p.kg)[0],hp=M.filter(x=>x.kg).sort((p,q)=>q.pn-p.pn)[0],lp=M.filter(x=>x.kg).sort((p,q)=>p.pn-q.pn)[0];
   document.getElementById('sMes').innerHTML=!a.kg?'<div>Sin ventas para las tallas seleccionadas</div>':
-    `<div><i style="background:${cc.bar[1]}"></i>Mes con más kg: <b>${mLbl(mx.m)} · ${kgf(mx.kg)} kg</b></div><div><i style="background:${cc.pn}"></i>Mejor precio neto: <b>${mLbl(hp.m)} · ${pkg(hp.pn)}</b></div><div><i style="background:${cc.pu}"></i>Precio neto más bajo: <b>${mLbl(lp.m)} · ${pkg(lp.pn)}</b></div><div>Clic en una barra para filtrar ese mes</div>`;
+    `<div><i style="background:${cc.bar[1]}"></i>Mes con más kg: <b>${mLbl(mx.m)} · ${kgf(mx.kg)} kg</b></div><div><i style="background:${cc.pn}"></i>Mejor precio neto: <b>${mLbl(hp.m)} · ${pkg(hp.pn)}</b></div><div><i style="background:${cc.pu}"></i>Precio neto más bajo: <b>${mLbl(lp.m)} · ${pkg(lp.pn)}</b></div><div>Clic en barras para elegir uno o varios meses</div>`;
 }
 function hexA(h,a){if(h.startsWith('rgba'))return h;const n=parseInt(h.slice(1),16);return `rgba(${n>>16},${n>>8&255},${n&255},${a})`}
 
@@ -672,7 +723,7 @@ function renderTalla(){
   const cc=CC(),k=S.tm,rows=filtT(),ts=TALLAS.filter(t=>S.tallas.has(t));
   document.getElementById('pTalla').textContent=TM[k].p;
   const val=rs=>{if(!rs||!rs.length)return null;const a=agg(rs);return k==='kg'?a.kg:+a[k].toFixed(2)};
-  const ds=ts.map(t=>{const g=group(rows.filter(r=>r.t===t),r=>r.m);return{label:t,data:MONTHS.map(m=>val(g.get(m))),borderColor:TCOL[t],backgroundColor:TCOL[t],borderWidth:2,tension:.28,pointRadius:MONTHS.map(m=>S.mes===m?6:3.5),pointHoverRadius:7,pointBorderColor:cc.ring,pointBorderWidth:1.5,spanGaps:false,hidden:HID.has(t),fmtV:TM[k].f}}).filter(d=>d.data.some(v=>v!=null));
+  const ds=ts.map(t=>{const g=group(rows.filter(r=>r.t===t),r=>r.m);return{label:t,data:MONTHS.map(m=>val(g.get(m))),borderColor:TCOL[t],backgroundColor:TCOL[t],borderWidth:2,tension:.28,pointRadius:MONTHS.map(m=>hiM(m)?6:3.5),pointHoverRadius:7,pointBorderColor:cc.ring,pointBorderWidth:1.5,spanGaps:false,hidden:HID.has(t),fmtV:TM[k].f}}).filter(d=>d.data.some(v=>v!=null));
   const gAll=group(rows,r=>r.m),avgD=MONTHS.map(m=>val(gAll.get(m)));
   if(S.avg&&k!=='kg')ds.push({label:'Promedio general',data:avgD,borderColor:cc.avg,backgroundColor:cc.avg,borderDash:[6,4],borderWidth:2,pointRadius:0,tension:.28,isAvg:true,order:99,fmtV:TM[k].f,noVals:true});
   const ch=mkChart('cTalla',{type:'line',data:{labels:MONTHS.map(mLbl),datasets:ds},
@@ -685,15 +736,13 @@ function renderTalla(){
         const ga=agg(rows.filter(r=>r.m===MONTHS[i]));
         return `<div class="h"><b>${mLong(MONTHS[i])}</b><span>${TM[k].n}</span></div><table><thead><tr><th>Talla</th><th>${k==='kg'?'Kg':'$/kg'}</th>${k!=='kg'?'<th>vs prom.</th>':''}<th>${k==='kg'?'P. neto':'Kg'}</th></tr></thead><tbody>${body}</tbody>`+(ga.kg?`<tfoot><tr><td>Promedio del mes</td><td>${k==='kg'?kgf(ga.kg):pkg(ga[k])}</td>${k!=='kg'?'<td></td>':''}<td>${k==='kg'?pkg(ga.pn):kgf(ga.kg)}</td></tr></tfoot>`:'')+'</table>'})}}}),plugins:[bandPlugin,valPlugin]});
   ch.$maxLines=4;ch.options.plugins.legend.display=false;ch.update('none');
-  const lg=document.getElementById('tLeg'),tl=ds.filter(d=>!d.isAvg).map(d=>d.label),allOn=tl.every(x=>!HID.has(x));
-  lg.innerHTML=`<span class="chip all ${allOn?'on':''}" data-k="__all"><i></i>Todas</span>`+tl.map(x=>`<span class="chip ${HID.has(x)?'':'on'}" data-k="${x}" style="--c:${TCOL[x]}"><i></i>${x}</span>`).join('');
-  const apply=()=>{ch.data.datasets.forEach((d,j)=>{if(!d.isAvg)ch.setDatasetVisibility(j,!HID.has(d.label))});ch.$ver=(ch.$ver||0)+1;ch.update('none');sumT();
-    const all=tl.every(x=>!HID.has(x));lg.querySelectorAll('.chip').forEach(c=>c.classList.toggle('on',c.dataset.k==='__all'?all:!HID.has(c.dataset.k)))};
-  lg.onclick=e=>{const c=e.target.closest('.chip');if(!c)return;const x=c.dataset.k;clearTimeout(lg.$t);if(e.detail>1)return;lg.$t=setTimeout(()=>{try{
-    if(x==='__all'){if(tl.every(y=>!HID.has(y)))tl.forEach(y=>HID.add(y));else HID.clear()}else if(HID.has(x))HID.delete(x);else HID.add(x);apply()}catch(err){console.error('[Tallas en la gráfica]',err)}},230)};
-  lg.ondblclick=e=>{const c=e.target.closest('.chip');clearTimeout(lg.$t);if(!c||c.dataset.k==='__all')return;HID.clear();tl.forEach(y=>{if(y!==c.dataset.k)HID.add(y)});apply()};
-  const sum=ts.filter(t=>!HID.has(t)).map(t=>({t,a:agg(rows.filter(r=>r.t===t&&(S.mes==='all'||r.m===S.mes)))})).filter(x=>x.a.kg);
-  function sumT(){const sum=ts.filter(t=>!HID.has(t)).map(t=>({t,a:agg(rows.filter(r=>r.t===t&&(S.mes==='all'||r.m===S.mes)))})).filter(x=>x.a.kg);
+  // filtro de tallas dentro de la gráfica: es el mismo filtro de arriba (aplica a todo el tablero)
+  const lg=document.getElementById('tLeg'),at=allT();
+  lg.innerHTML=`<span class="chip all ${at?'on':''}" data-k="__all"><i></i>Todas</span>`+TALLAS.map(x=>`<span class="chip ${!at&&S.tallas.has(x)?'on':''}" data-k="${x}" style="--c:${TCOL[x]}"><i></i>${x}</span>`).join('');
+  lg.onclick=e=>{const c=e.target.closest('.chip');if(!c||e.detail>1)return;const x=c.dataset.k;S.tallas=x==='__all'?new Set(TALLAS):pick(S.tallas,TALLAS,x);HID.clear();render()};
+  lg.ondblclick=e=>{const c=e.target.closest('.chip');if(!c||c.dataset.k==='__all')return;if(S.tallas.size===1&&S.tallas.has(c.dataset.k))return;S.tallas=new Set([c.dataset.k]);HID.clear();render()};
+  const sum=ts.filter(t=>!HID.has(t)).map(t=>({t,a:agg(rows.filter(r=>r.t===t&&S.ms.has(r.m)))})).filter(x=>x.a.kg);
+  function sumT(){const sum=ts.filter(t=>!HID.has(t)).map(t=>({t,a:agg(rows.filter(r=>r.t===t&&S.ms.has(r.m)))})).filter(x=>x.a.kg);
   document.getElementById('sTalla').innerHTML=(sum.length?'':'<div>Sin ventas para las tallas visibles</div>')+sum.map(x=>`<div><i style="background:${TCOL[x.t]}"></i>${x.t}: <b>${k==='kg'?kgf(x.a.kg)+' kg':pkg(x.a[k])+'/kg'}</b>${k!=='kg'?' · '+kgf(x.a.kg)+' kg':''}</div>`).join('');}
   sumT();
 }
@@ -715,7 +764,7 @@ function pie(rows){
   const g=group(rows,r=>r.t),m=S.pie;
   const xs=[...g.keys()].sort(tsort).map(t=>{const [c1,c2]=TG(t);return{t,c1,c2,...agg(g.get(t))}});
   const tot=xs.reduce((a,x)=>a+x[m],0);
-  document.getElementById('pieSub').textContent=(m==='kg'?'% de los kg vendidos':'% del importe de venta')+' · '+(S.mes==='all'?'temporada':mLong(S.mes).toLowerCase());
+  document.getElementById('pieSub').textContent=(m==='kg'?'% de los kg vendidos':'% del importe de venta')+' · '+selTxt(true);
   const el=document.getElementById('pie');
   el.innerHTML=xs.length?donutSVG(xs.map(x=>({v:x[m],c1:x.c1,c2:x.c2})))+`<div class="ctr"><b>${m==='kg'?nf(tot/1000,1)+' t':moneyM(tot)}</b><span>${m==='kg'?'Kg vendidos':'Importe'}</span></div>`:'<div class="empty">Sin datos</div>';
   el.querySelectorAll('.sg').forEach(p=>{const x=xs[+p.dataset.i];p.onclick=p.onmousemove=e=>showTip(e,`<b style="color:${x.c1}">Talla ${x.t}</b><div class="r"><span>Kg vendidos</span><span>${kgf(x.kg)}</span></div><div class="r"><span>Importe</span><span>${money(x.imp)}</span></div><div class="r"><span>Precio unitario</span><span>${pkg(x.pu)}</span></div><div class="r"><span>Precio neto</span><span>${pkg(x.pn)}</span></div><div class="r"><span>Participación</span><span>${sh(x[m],tot)}</span></div>`);p.onmouseleave=hideTip});
@@ -725,23 +774,23 @@ function pie(rows){
 // ---------- cascada ----------
 function cascada(rows){
   const a=agg(rows),el=document.getElementById('wf');
-  document.getElementById('wfSub').textContent='Descuentos restados al importe de venta · '+(S.mes==='all'?'temporada':mLong(S.mes).toLowerCase());
+  document.getElementById('wfSub').textContent='Descuentos restados al importe de venta · '+selTxt(true)+(S.lm?'':' · sin flete LM–GDL');
   if(!a.kg){el.innerHTML='<div class="empty">Sin datos</div>';document.getElementById('wfk').innerHTML='';return}
-  const items=[['Almacenaje','alm','#8B6FC0','#B39DDB'],['Maquila','maq','#6B859E','#A3B7CC'],['Empaque','emp','#CF7A22','#F4A261'],['Comisión 3%','com','#C0303B','#E8606A'],['Flete / custodia','fle','#1A6EA8','#5DA9E9']].filter(x=>a[x[1]]>0||x[1]!=='maq');
+  const items=[['Almacenaje','alm','#8B6FC0','#B39DDB'],['Maquila','maq','#6B859E','#A3B7CC'],['Empaque','emp','#CF7A22','#F4A261'],['Comisión 3%','com','#C0303B','#E8606A'],['Flete GDL–Cancún','fle','#1A6EA8','#5DA9E9'],['Flete LM–GDL','fl2','#0E7490','#22D3EE'],[`Costo financiero ${S.dias} días`,'ffin','#B45309','#F59E0B']].filter(x=>a[x[1]]>0||!['maq','fl2','ffin'].includes(x[1]));
   let left=a.imp;const W=v=>v/a.imp*100;
   const row=(nm,sub,l,w,c1,c2,val,vs,cls='')=>`<div class="row ${cls}"><div class="nm">${nm}<small>${sub}</small></div><div class="tr"><div class="gbar" style="left:${l}%;width:${Math.max(w,.4)}%;background:linear-gradient(90deg,${c1},${c2});--glow-color:${c2}66"></div></div><div class="val">${val}<small>${vs}</small></div></div>`;
   let h=row('Importe de venta',kgf(a.kg)+' kg × '+pkg(a.pu),0,100,'#2471A3','#3498DB',moneyM(a.imp),pkg(a.pu)+'/kg');
-  for(const [n,k,c1,c2] of items){left-=a[k];h+=row('− '+n,sh(a[k],a.imp)+' de la venta',W(left),W(a[k]),c1,c2,moneyM(a[k]),a[k]?pkg(a[k]/a.kg)+'/kg':'sin cargo')}
-  h+=row('= Total a facturar',sh(a.fac,a.imp)+' de la venta',0,W(a.fac),'#007A68','#00C9A7',moneyM(a.fac),pkg(a.pn)+'/kg','tot');
+  for(const [n,k,c1,c2] of items){left-=a[k];h+=row('− '+n,k==='ffin'?`${nf(finRate()*100,3)}% del facturado`:sh(a[k],a.imp)+' de la venta',W(left),W(a[k]),c1,c2,moneyM(a[k]),a[k]?pkg(a[k]/a.kg)+'/kg':'sin cargo')}
+  h+=row('= '+LBL.fac(),sh(a.fac,a.imp)+' de la venta',0,W(a.fac),'#007A68','#00C9A7',moneyM(a.fac),pkg(a.pn)+'/kg','tot');
   el.innerHTML=h;
-  document.getElementById('wfk').innerHTML=`<div><span>Precio unitario</span><b>${pkg(a.pu)}</b></div><div><span>Descuento / kg</span><b>${pkg(a.dk)}</b></div><div><span>Precio neto</span><b class="up">${pkg(a.pn)}</b></div>`;
+  document.getElementById('wfk').innerHTML=S.fin?`<div><span>Precio unitario</span><b>${pkg(a.pu)}</b></div><div><span>Neto antes de int.</span><b>${pkg(a.fbase/a.kg)}</b></div><div><span>Neto desp. intereses</span><b class="up">${pkg(a.pn)}</b></div>`:`<div><span>Precio unitario</span><b>${pkg(a.pu)}</b></div><div><span>Descuento / kg</span><b>${pkg(a.dk)}</b></div><div><span>Precio neto</span><b class="up">${pkg(a.pn)}</b></div>`;
 }
 
 // ---------- precio neto por talla (puntos) ----------
 function dots(rows){
   const a=agg(rows),g=group(rows,r=>r.t),el=document.getElementById('dot');
   const xs=[...g.keys()].sort(tsort).map(t=>{const [c1,c2]=TG(t);return{t,c1,c2,...agg(g.get(t))}});
-  document.getElementById('dotSub').textContent=a.kg?`vs. promedio ${pkg(a.pn)} · ${S.mes==='all'?'temporada':mLong(S.mes).toLowerCase()}`:'Sin datos';
+  document.getElementById('dotSub').textContent=a.kg?`vs. promedio ${pkg(a.pn)} · ${selTxt(true)}`:'Sin datos';
   if(!xs.length){el.innerHTML='<div class="empty">Sin datos</div>';el.style.height='auto';return}
   const ps=xs.flatMap(x=>[x.pn,x.pu]).concat(a.pn);let lo=Math.floor(Math.min(...ps)-1),hi=Math.ceil(Math.max(...ps)+1);
   const span=hi-lo,step=span>60?20:span>30?10:span>12?5:span>6?2:1;lo=Math.floor(lo/step)*step;hi=Math.ceil(hi/step)*step;
@@ -756,80 +805,95 @@ function dots(rows){
   el.querySelectorAll('.pt').forEach(p=>{const x=xs[+p.dataset.i];p.onclick=p.onmousemove=e=>showTip(e,`<b style="color:${x.c1}">Talla ${x.t}</b><div class="r"><span>Precio unitario</span><span>${pkg(x.pu)}</span></div><div class="r"><span>Descuento/kg</span><span>${pkg(x.dk)}</span></div><div class="r"><span>Precio neto</span><span>${pkg(x.pn)}</span></div><div class="r"><span>vs. promedio</span><span>${x.pn>=a.pn?'+':'−'}$${nf(Math.abs(x.pn-a.pn),2)}</span></div><div class="r"><span>Kg vendidos</span><span>${kgf(x.kg)}</span></div>`);p.onmouseleave=hideTip});
 }
 
-// ---------- inventario ----------
+// ---------- inventario / kardex ----------
 function renderInv(){
   if(!HAS_CHART)return;
-  const cc=CC(),g=group(invT(),r=>r.m),M=MONTHS.map(m=>{const rs=g.get(m)||[];return{m,ent:rs.reduce((s,r)=>s+r.ent,0),ven:rs.reduce((s,r)=>s+r.ven,0),fin:rs.reduce((s,r)=>s+r.fin,0)}});
-  const on=i=>S.mes==='all'||MONTHS[i]===S.mes;
+  const cc=CC(),KX=kardex(),fr=allT();
+  const on=i=>allM()||S.ms.has(MONTHS[i]);
+  document.getElementById('pInv').textContent=fr?'Entradas y salidas del almacén de frío (Menita), kg vendidos liquidados y saldo al cierre de cada mes':'Tallas filtradas: inventario por talla según la liquidación (el frío no separa por talla; nov-25 y dic-26 sin detalle)';
+  const salC=theme()==='navy'?'#F4B66A':theme()==='arena'?'#E8603C':'#D97B1A';
   mkChart('cInv',{data:{labels:MONTHS.map(mLbl),datasets:[
-    {type:'line',label:'Inventario al cierre',data:M.map(x=>x.fin),borderColor:cc.inv,backgroundColor:cc.inv,borderWidth:2.5,tension:.3,pointRadius:4,pointHoverRadius:7,pointBorderColor:cc.ring,pointBorderWidth:1.5,order:0,fmtV:v=>nf(v/1000,1)+' t'},
-    {type:'bar',label:'Disponible (inv. + envíos)',data:M.map(x=>x.ent),backgroundColor:M.map((x,i)=>on(i)?cc.ent:hexA(cc.ent,.08)),borderRadius:8,maxBarThickness:46,order:2,grouped:true,fmtV:v=>nf(v/1000,1)+' t'},
-    {type:'bar',label:'Kg vendidos',data:M.map(x=>x.ven),backgroundColor:M.map((x,i)=>on(i)?cc.ven:hexA(cc.ven,.25)),borderRadius:8,maxBarThickness:46,order:1,fmtV:v=>nf(v/1000,1)+' t'}]},
+    {type:'line',label:'Saldo al cierre',data:KX.map(x=>x.fin),borderColor:cc.inv,backgroundColor:cc.inv,borderWidth:2.5,tension:.3,pointRadius:4,pointHoverRadius:7,pointBorderColor:cc.ring,pointBorderWidth:1.5,spanGaps:true,order:0,fmtV:v=>nf(v/1000,1)+' t'},
+    {type:'bar',label:'Entradas',data:KX.map(x=>x.ent),backgroundColor:KX.map((x,i)=>on(i)?cc.ent:hexA(cc.ent,.08)),borderRadius:8,maxBarThickness:30,order:3,fmtV:v=>nf(v/1000,1)+' t'},
+    {type:'bar',label:fr?'Salidas del frío':'Salidas',data:KX.map(x=>x.sal),backgroundColor:KX.map((x,i)=>hexA(salC,on(i)?.85:.22)),borderRadius:8,maxBarThickness:30,order:2,fmtV:v=>nf(v/1000,1)+' t'},
+    {type:'bar',label:'Vendido (liquidado)',data:KX.map(x=>x.ven||null),backgroundColor:KX.map((x,i)=>on(i)?cc.ven:hexA(cc.ven,.25)),borderRadius:8,maxBarThickness:30,order:1,fmtV:v=>nf(v/1000,1)+' t'}]},
     options:baseOpts({scales:{x:axisX(),y:axisY('kg',v=>nf(v/1000,0)+' t')},
-      plugins:{...baseOpts().plugins,tooltip:{enabled:false,external:extTip(i=>{const x=M[i];return `<div class="h"><b>${mLong(x.m)}</b><span>Inventario kg</span></div><table><tbody>
-        <tr><td><i style="background:${cc.ent}"></i>Disponible (inv. + envíos)</td><td class="pk">${kgf(x.ent)}</td></tr>
-        <tr><td><i style="background:${cc.ven}"></i>Kg vendidos</td><td class="pk">${kgf(x.ven)}</td></tr>
-        <tr><td class="mu">% vendido del disponible</td><td class="mu">${sh(x.ven,x.ent)}</td></tr></tbody>
-        <tfoot><tr><td><i style="background:${cc.inv}"></i>Inventario al cierre</td><td>${kgf(x.fin)}</td></tr></tfoot></table>`})}},
-      onClick:(e,els,c)=>{if(c.$dragged||!els.length)return;clearTimeout(c.$clk);if(e.native&&e.native.detail>1)return;const m=MONTHS[els[0].index];c.$clk=setTimeout(()=>{S.mes=S.mes===m?'all':m;render()},280)}}),plugins:[bandPlugin,valPlugin]});
-  const ivm=S.mes==='all'?MONTHS[MONTHS.length-1]:S.mes,x=M[MONTHS.indexOf(ivm)];
-  const byTal=[...group(invT().filter(r=>r.m===ivm&&r.fin),r=>r.t)].map(([t,rs])=>({t,fin:rs.reduce((s,r)=>s+r.fin,0)})).sort((p,q)=>tsort(p.t,q.t));
-  document.getElementById('sInv').innerHTML=`<div>Cierre ${mLbl(ivm)}: <b>${kgf(x.fin)} kg</b></div>`+byTal.map(y=>`<div><i style="background:${TCOL[y.t]}"></i>${y.t}: <b>${kgf(y.fin)}</b></div>`).join('');
+      plugins:{...baseOpts().plugins,tooltip:{enabled:false,external:extTip(i=>{const x=KX[i];
+        if(x.fin==null)return `<div class="h"><b>${mLong(x.m)}</b><span>Kardex</span></div><table><tbody><tr class="nd"><td colspan="2">Sin detalle por talla este mes</td></tr></tbody></table>`;
+        const dif=x.sal!=null?x.sal-x.ven:0;
+        return `<div class="h"><b>${mLong(x.m)}</b><span>${fr?'Kardex del frío':'Inventario por talla'}</span></div><table><tbody>
+        <tr><td><i style="background:${cc.ent}"></i>Entradas</td><td class="pk">${kgf(x.ent)}</td></tr>
+        <tr><td><i style="background:${salC}"></i>${fr?'Salidas del frío':'Salidas'}</td><td class="pk">${kgf(x.sal)}</td></tr>
+        <tr><td><i style="background:${cc.ven}"></i>Vendido (liquidado)</td><td class="pk">${kgf(x.ven)}</td></tr>
+        ${fr?`<tr><td class="mu">Salida sin liquidar</td><td class="${Math.abs(dif)<1?'mu':dif>0?'c-dn':'c-up'}">${Math.abs(dif)<1?'—':(dif>0?'+':'−')+kgf(Math.abs(dif))}</td></tr>`:''}</tbody>
+        <tfoot><tr><td><i style="background:${cc.inv}"></i>Saldo al cierre</td><td>${kgf(x.fin)}</td></tr></tfoot></table>`})}},
+      onClick:(e,els,c)=>{if(c.$dragged||!els.length)return;clearTimeout(c.$clk);if(e.native&&e.native.detail>1)return;c.$undo=null;const m=MONTHS[els[0].index];c.$clk=setTimeout(()=>{c.$undo={ms:new Set(S.ms),t:performance.now()};toggleMes(m)},150)}}),plugins:[bandPlugin,valPlugin]});
+  const x=finAt(KX,lastSel()),ks=KX.filter(k=>S.ms.has(k.m));
+  const ent=ks.reduce((s,k)=>s+(k.ent||0),0),sal=ks.reduce((s,k)=>s+(k.sal||0),0),ven=ks.reduce((s,k)=>s+(k.sal!=null?k.ven:0),0);
+  const byTal=x&&x.src==='liq'?[...group(I.filter(r=>byT(r)&&r.m===x.m&&r.fin),r=>r.t)].map(([t,rs])=>({t,fin:rs.reduce((s,r)=>s+r.fin,0)})).sort((p,q)=>tsort(p.t,q.t)):[];
+  document.getElementById('sInv').innerHTML=`<div>Entradas: <b>${kgf(ent)} kg</b></div><div>Salidas: <b>${kgf(sal)} kg</b></div><div>Vendido: <b>${kgf(ven)} kg</b></div>`+(fr?`<div><i style="background:#C0303B"></i>Sin liquidar: <b>${kgf(sal-ven)} kg</b></div>`:'')+
+    (x?`<div><i style="background:${cc.inv}"></i>Saldo ${mLbl(x.m)}: <b>${kgf(x.fin)} kg</b></div>`:'')+byTal.map(y=>`<div><i style="background:${TCOL[y.t]}"></i>${y.t}: <b>${kgf(y.fin)}</b></div>`).join('');
 }
 
 // ---------- tablas ----------
-const MCOLS=[{k:'m',n:'Mes',l:1},{k:'kg',n:'Kg vendidos'},{k:'imp',n:'Importe venta'},{k:'pu',n:'Precio unit.'},{k:'alm',n:'Almacenaje'},{k:'emp',n:'Empaque'},{k:'com',n:'Comisión'},{k:'fle',n:'Flete'},{k:'desc',n:'Descuentos'},{k:'fac',n:'Total facturación'},{k:'pn',n:'Precio neto'},{k:'dk',n:'Desc. / kg'},{k:'inv',n:'Inv. cierre kg'}];
+const MCOLS=[{k:'m',n:'Mes',l:1},{k:'ent',n:'Entradas kg'},{k:'sal',n:'Salidas frío kg'},{k:'kg',n:'Kg vendidos'},{k:'imp',n:'Importe venta'},{k:'pu',n:'Precio unit.'},{k:'alm',n:'Almacenaje'},{k:'emp',n:'Empaque'},{k:'com',n:'Comisión'},{k:'fle',n:'Flete GDL–Cancún'},{k:'fl2',n:'Flete LM–GDL'},{k:'ffin',n:'Costo financiero'},{k:'desc',n:'Descuentos'},{k:'fac',n:'Total facturación'},{k:'pn',n:'Precio neto'},{k:'dk',n:'Desc. / kg'},{k:'inv',n:'Saldo cierre kg'}];
+const NEGC=['alm','emp','com','fle','fl2','ffin','desc'],KGC=['ent','sal','inv'];
+const colName=c=>c.k==='fac'?(S.fin?'Total neto desp. int.':'Total facturación'):c.k==='pn'?LBL.pnS():c.n;
 let MROWS=[];
-const fmtC=(k,v)=>k==='m'?mLbl(v):['kg','inv'].includes(k)?kgf(v):['pu','pn','dk'].includes(k)?pkg(v):money(v);
+const fmtC=(k,v)=>k==='m'?mLbl(v):['kg','inv','ent','sal'].includes(k)?kgf(v):['pu','pn','dk'].includes(k)?pkg(v):money(v);
 function tablaMes(){
+  const COLS=MCOLS.filter(c=>c.k!=='ffin'||S.fin);
   const g=group(filtT(),r=>r.m);
-  MROWS=MONTHS.map(m=>({m,...agg(g.get(m)||[]),inv:invFin(m)}));
-  const {k,d}=S.sortM,rows=[...MROWS].sort((x,y)=>(k==='m'?x.m.localeCompare(y.m):x[k]-y[k])*d);
+  const KX=kardex();
+  MROWS=MONTHS.map((m,i)=>({m,...agg(g.get(m)||[]),ent:KX[i].ent,sal:KX[i].sal,inv:KX[i].fin}));
+  const {k,d}=S.sortM,rows=[...MROWS].sort((x,y)=>(k==='m'?x.m.localeCompare(y.m):(x[k]??-1)-(y[k]??-1))*d);
   const mx=Math.max(...MROWS.map(r=>r.kg),1),t=document.getElementById('tMes'),a=agg(filtT());
-  t.tHead.innerHTML='<tr>'+MCOLS.map(c=>`<th data-k="${c.k}" class="${c.l?'l':''} ${k===c.k?'sorted':''}">${c.n}${k===c.k?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
-  t.tBodies[0].innerHTML=rows.map(r=>`<tr data-m="${r.m}" class="${S.mes===r.m?'sel':''}">`+MCOLS.map(c=>{const v=r[c.k];
+  t.tHead.innerHTML='<tr>'+COLS.map(c=>`<th data-k="${c.k}" class="${c.l?'l':''} ${k===c.k?'sorted':''}">${colName(c)}${k===c.k?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+  t.tBodies[0].innerHTML=rows.map(r=>`<tr data-m="${r.m}" class="${hiM(r.m)?'sel':''}">`+COLS.map(c=>{const v=r[c.k];
     if(c.k==='m')return `<td class="l b">${mLong(v)}</td>`;
     if(c.k==='kg')return `<td><span class="mini" style="width:${Math.max(v/mx*56,2)}px"></span>${kgf(v)}</td>`;
-    if(['alm','emp','com','fle','desc'].includes(c.k))return `<td class="${v?'neg':''}">${v?'−'+money(v):'—'}</td>`;
-    return `<td class="${c.k==='pn'||c.k==='fac'?'b':''}">${r.kg||c.k==='inv'?fmtC(c.k,v):'—'}</td>`}).join('')+'</tr>').join('');
-  const last=MROWS[MROWS.length-1];
-  t.tFoot.innerHTML='<tr>'+MCOLS.map(c=>`<td class="${c.l?'l':''}">${c.k==='m'?'Temporada':c.k==='inv'?kgf(last.inv):['alm','emp','com','fle','desc'].includes(c.k)?(a[c.k]?'−'+money(a[c.k]):'—'):fmtC(c.k,a[c.k])}</td>`).join('')+'</tr>';
+    if(KGC.includes(c.k))return `<td>${v==null?'—':kgf(v)}</td>`;
+    if(NEGC.includes(c.k))return `<td class="${v?'neg':''}">${v?'−'+money(v):'—'}</td>`;
+    return `<td class="${c.k==='pn'||c.k==='fac'?'b':''}">${r.kg?fmtC(c.k,v):'—'}</td>`}).join('')+'</tr>').join('');
+  const last=[...MROWS].reverse().find(r=>r.inv!=null),se=MROWS.reduce((s,r)=>s+(r.ent||0),0),ss=MROWS.reduce((s,r)=>s+(r.sal||0),0);
+  t.tFoot.innerHTML='<tr>'+COLS.map(c=>`<td class="${c.l?'l':''}">${c.k==='m'?'Total':c.k==='inv'?(last?kgf(last.inv):'—'):c.k==='ent'?kgf(se):c.k==='sal'?kgf(ss):NEGC.includes(c.k)?(a[c.k]?'−'+money(a[c.k]):'—'):fmtC(c.k,a[c.k])}</td>`).join('')+'</tr>';
   t.tHead.onclick=e=>{const th=e.target.closest('th');if(!th)return;const kk=th.dataset.k;S.sortM=S.sortM.k===kk?{k:kk,d:-S.sortM.d}:{k:kk,d:kk==='m'?1:-1};safe('Resumen por mes',tablaMes)};
-  t.tBodies[0].onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr)return;S.mes=S.mes===tr.dataset.m?'all':tr.dataset.m;render()};
+  t.tBodies[0].onclick=e=>{const tr=e.target.closest('tr[data-m]');if(!tr)return;toggleMes(tr.dataset.m)};
 }
-const MXM={pn:{n:'Precio neto $/kg',f:a=>a.pn,fmt:pkg},pu:{n:'Precio unitario $/kg',f:a=>a.pu,fmt:pkg},kg:{n:'Kg vendidos',f:a=>a.kg,fmt:kgf},fac:{n:'Total a facturar $',f:a=>a.fac,fmt:moneyM}};
+const MXM={pn:{get n(){return LBL.pnS()+' $/kg'},f:a=>a.pn,fmt:pkg},pu:{n:'Precio unitario $/kg',f:a=>a.pu,fmt:pkg},kg:{n:'Kg vendidos',f:a=>a.kg,fmt:kgf},fac:{get n(){return LBL.fac()+' $'},f:a=>a.fac,fmt:moneyM}};
 function matriz(){
   const k=S.mx,M=MXM[k],rows=filtT(),ts=TALLAS.filter(t=>S.tallas.has(t)&&rows.some(r=>r.t===t));
   document.getElementById('mxSub').textContent=M.n+' por talla (renglones) y mes (columnas)';
   const cell=new Map();rows.forEach(r=>{const key=r.t+'|'+r.m;if(!cell.has(key))cell.set(key,[]);cell.get(key).push(r)});
-  const vals=[];ts.forEach(t=>MONTHS.forEach(m=>{const c=cell.get(t+'|'+m);if(c)vals.push(M.f(agg(c)))}));
+  const vals=[];ts.forEach(t=>MSALE.forEach(m=>{const c=cell.get(t+'|'+m);if(c)vals.push(M.f(agg(c)))}));
   const lo=Math.min(...vals),hi=Math.max(...vals),A=v=>.06+(hi>lo?(v-lo)/(hi-lo):.5)*.54;
   const t=document.getElementById('tMx');
-  t.tHead.innerHTML='<tr><th class="l">Talla</th>'+MONTHS.map(m=>`<th class="${S.mes===m?'sorted':''}">${mLbl(m)}</th>`).join('')+`<th>${k==='kg'||k==='fac'?'Total':'Temporada'}</th></tr>`;
-  t.tBodies[0].innerHTML=ts.map(tl=>{const tot=agg(rows.filter(r=>r.t===tl));return `<tr><td class="l b"><span class="tdot" style="background:${TCOL[tl]}"></span>${tl}</td>`+MONTHS.map(m=>{const c=cell.get(tl+'|'+m);if(!c)return '<td class="e">·</td>';const v=M.f(agg(c));
-    return `<td class="h" style="background:rgba(var(--heat),${A(v).toFixed(3)})${S.mes===m?';box-shadow:inset 0 0 0 2px rgba(var(--heat),.9)':''}">${M.fmt(v)}</td>`}).join('')+`<td class="b">${M.fmt(M.f(tot))}</td></tr>`}).join('')||'<tr><td class="empty" colspan="14">Sin datos</td></tr>';
+  t.tHead.innerHTML='<tr><th class="l">Talla</th>'+MSALE.map(m=>`<th class="${hiM(m)?'sorted':''}">${mLbl(m)}</th>`).join('')+`<th>${k==='kg'||k==='fac'?'Total':'Temporada'}</th></tr>`;
+  t.tBodies[0].innerHTML=ts.map(tl=>{const tot=agg(rows.filter(r=>r.t===tl));return `<tr><td class="l b"><span class="tdot" style="background:${TCOL[tl]}"></span>${tl}</td>`+MSALE.map(m=>{const c=cell.get(tl+'|'+m);if(!c)return '<td class="e">·</td>';const v=M.f(agg(c));
+    return `<td class="h" style="background:rgba(var(--heat),${A(v).toFixed(3)})${hiM(m)?';box-shadow:inset 0 0 0 2px rgba(var(--heat),.9)':''}">${M.fmt(v)}</td>`}).join('')+`<td class="b">${M.fmt(M.f(tot))}</td></tr>`}).join('')||'<tr><td class="empty" colspan="14">Sin datos</td></tr>';
   const gm=group(rows,r=>r.m);
-  t.tFoot.innerHTML='<tr><td class="l">'+(k==='kg'||k==='fac'?'Total':'Promedio pond.')+'</td>'+MONTHS.map(m=>{const g=gm.get(m);return `<td>${g?M.fmt(M.f(agg(g))):'—'}</td>`}).join('')+`<td>${M.fmt(M.f(agg(rows)))}</td></tr>`;
+  t.tFoot.innerHTML='<tr><td class="l">'+(k==='kg'||k==='fac'?'Total':'Promedio pond.')+'</td>'+MSALE.map(m=>{const g=gm.get(m);return `<td>${g?M.fmt(M.f(agg(g))):'—'}</td>`}).join('')+`<td>${M.fmt(M.f(agg(rows)))}</td></tr>`;
 }
-const DCOLS=[{k:'m',n:'Mes',l:1},{k:'t',n:'Talla',l:1},{k:'kg',n:'Kg vendidos'},{k:'pu',n:'Precio unit.'},{k:'imp',n:'Importe venta'},{k:'alm',n:'Almacenaje'},{k:'emp',n:'Empaque'},{k:'com',n:'Comisión'},{k:'fle',n:'Flete'},{k:'fac',n:'Total facturación'},{k:'pn',n:'Precio neto'}];
+const DCOLS=[{k:'m',n:'Mes',l:1},{k:'t',n:'Talla',l:1},{k:'kg',n:'Kg vendidos'},{k:'pu',n:'Precio unit.'},{k:'imp',n:'Importe venta'},{k:'alm',n:'Almacenaje'},{k:'emp',n:'Empaque'},{k:'com',n:'Comisión'},{k:'fle',n:'Flete GDL–Cancún'},{k:'fl2',n:'Flete LM–GDL'},{k:'ffin',n:'Costo financiero'},{k:'fac',n:'Total facturación'},{k:'pn',n:'Precio neto'}];
 let DROWS=[];
 function detalle(){
+  const COLS=DCOLS.filter(c=>c.k!=='ffin'||S.fin);
   const rows=filt().map(r=>({...r,pn:r.kg?r.fac/r.kg:0}));
   const {k,d}=S.sortD;DROWS=rows.sort((x,y)=>(k==='m'?x.m.localeCompare(y.m)||tsort(x.t,y.t):k==='t'?tsort(x.t,y.t)||x.m.localeCompare(y.m):x[k]-y[k])*d);
   const a=agg(rows),t=document.getElementById('tDet');
   document.getElementById('detSub').textContent=fTxt()+` · ${rows.length} renglones`;
-  t.tHead.innerHTML='<tr>'+DCOLS.map(c=>`<th data-k="${c.k}" class="${c.l?'l':''} ${k===c.k?'sorted':''}">${c.n}${k===c.k?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
-  t.tBodies[0].innerHTML=DROWS.map(r=>'<tr>'+DCOLS.map(c=>{const v=r[c.k];
+  t.tHead.innerHTML='<tr>'+COLS.map(c=>`<th data-k="${c.k}" class="${c.l?'l':''} ${k===c.k?'sorted':''}">${colName(c)}${k===c.k?(d>0?' ▲':' ▼'):''}</th>`).join('')+'</tr>';
+  t.tBodies[0].innerHTML=DROWS.map(r=>'<tr>'+COLS.map(c=>{const v=r[c.k];
     if(c.k==='m')return `<td class="l">${mLbl(v)}</td>`;if(c.k==='t')return `<td class="l b"><span class="tdot" style="background:${TCOL[v]}"></span>${v}</td>`;
-    if(['alm','emp','com','fle'].includes(c.k))return `<td class="${v?'neg':''}">${v?'−'+money(v):'—'}</td>`;
-    return `<td class="${c.k==='pn'||c.k==='fac'?'b':''}">${c.k==='kg'?kgf(v):['pu','pn'].includes(c.k)?pkg(v):money(v)}</td>`}).join('')+'</tr>').join('')||`<tr><td colspan="${DCOLS.length}" class="empty">Sin datos</td></tr>`;
-  t.tFoot.innerHTML='<tr>'+DCOLS.map((c,i)=>`<td class="${c.l?'l':''}">${i===0?'Total':c.k==='t'?'':c.k==='kg'?kgf(a.kg):['pu','pn'].includes(c.k)?pkg(a[c.k]):['alm','emp','com','fle'].includes(c.k)?(a[c.k]?'−'+money(a[c.k]):'—'):money(a[c.k])}</td>`).join('')+'</tr>';
+    if(['alm','emp','com','fle','fl2','ffin'].includes(c.k))return `<td class="${v?'neg':''}">${v?'−'+money(v):'—'}</td>`;
+    return `<td class="${c.k==='pn'||c.k==='fac'?'b':''}">${c.k==='kg'?kgf(v):['pu','pn'].includes(c.k)?pkg(v):money(v)}</td>`}).join('')+'</tr>').join('')||`<tr><td colspan="${COLS.length}" class="empty">Sin datos</td></tr>`;
+  t.tFoot.innerHTML='<tr>'+COLS.map((c,i)=>`<td class="${c.l?'l':''}">${i===0?'Total':c.k==='t'?'':c.k==='kg'?kgf(a.kg):['pu','pn'].includes(c.k)?pkg(a[c.k]):['alm','emp','com','fle','fl2','ffin'].includes(c.k)?(a[c.k]?'−'+money(a[c.k]):'—'):money(a[c.k])}</td>`).join('')+'</tr>';
   t.tHead.onclick=e=>{const th=e.target.closest('th');if(!th)return;const kk=th.dataset.k;S.sortD=S.sortD.k===kk?{k:kk,d:-S.sortD.d}:{k:kk,d:['m','t'].includes(kk)?1:-1};safe('Detalle',detalle)};
 }
 function csv(name,head,rows){try{const esc=v=>`"${String(v).replace(/"/g,'""')}"`;const s='﻿'+[head.map(esc).join(','),...rows.map(r=>r.map(esc).join(','))].join('\n');
   const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([s],{type:'text/csv;charset=utf-8'}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},500)}catch(e){errBox('No se pudo descargar el CSV: '+e.message)}}
-document.getElementById('csvMes').onclick=()=>csv('liquidacion_por_mes.csv',['Mes','Kg vendidos','Importe venta','Precio unitario','Almacenaje','Empaque','Comision','Flete','Descuentos','Total facturacion','Precio neto','Descuento por kg','Inventario cierre kg'],MROWS.map(r=>[mLong(r.m),r.kg.toFixed(0),r.imp.toFixed(2),r.pu.toFixed(2),r.alm.toFixed(2),r.emp.toFixed(2),r.com.toFixed(2),r.fle.toFixed(2),r.desc.toFixed(2),r.fac.toFixed(2),r.pn.toFixed(2),r.dk.toFixed(2),r.inv.toFixed(0)]));
-document.getElementById('csvDet').onclick=()=>csv('liquidacion_detalle_mes_talla.csv',['Mes','Talla','Kg vendidos','Precio unitario','Importe venta','Almacenaje','Empaque','Comision','Flete','Total facturacion','Precio neto'],DROWS.map(r=>[mLong(r.m),r.t,r.kg.toFixed(0),r.pu.toFixed(2),r.imp.toFixed(2),r.alm.toFixed(2),r.emp.toFixed(2),r.com.toFixed(2),r.fle.toFixed(2),r.fac.toFixed(2),r.pn.toFixed(2)]));
+document.getElementById('csvMes').onclick=()=>csv('liquidacion_por_mes.csv',['Mes','Entradas kg','Salidas frio kg','Kg vendidos','Importe venta','Precio unitario','Almacenaje','Empaque','Comision','Flete GDL-Cancun','Flete LM-GDL','Costo financiero','Descuentos',S.fin?'Total neto despues de intereses':'Total facturacion',S.fin?'Precio neto despues de intereses':'Precio neto','Descuento por kg','Saldo cierre kg'],MROWS.map(r=>[mLong(r.m),r.ent??'',r.sal??'',r.kg.toFixed(0),r.imp.toFixed(2),r.pu.toFixed(2),r.alm.toFixed(2),r.emp.toFixed(2),r.com.toFixed(2),r.fle.toFixed(2),r.fl2.toFixed(2),r.ffin.toFixed(2),r.desc.toFixed(2),r.fac.toFixed(2),r.pn.toFixed(2),r.dk.toFixed(2),r.inv??'']));
+document.getElementById('csvDet').onclick=()=>csv('liquidacion_detalle_mes_talla.csv',['Mes','Talla','Kg vendidos','Precio unitario','Importe venta','Almacenaje','Empaque','Comision','Flete GDL-Cancun','Flete LM-GDL','Costo financiero',S.fin?'Total neto despues de intereses':'Total facturacion',S.fin?'Precio neto despues de intereses':'Precio neto'],DROWS.map(r=>[mLong(r.m),r.t,r.kg.toFixed(0),r.pu.toFixed(2),r.imp.toFixed(2),r.alm.toFixed(2),r.emp.toFixed(2),r.com.toFixed(2),r.fle.toFixed(2),r.fl2.toFixed(2),r.ffin.toFixed(2),r.fac.toFixed(2),r.pn.toFixed(2)]));
 const segBind=(id,key,fn)=>document.getElementById(id).onclick=e=>{const b=e.target.closest('button');if(!b)return;S[key]=b.dataset.v;[...b.parentNode.children].forEach(x=>x.classList.toggle('on',x===b));safe(id,fn)};
 segBind('tMetric','tm',renderTalla);segBind('mxMetric','mx',matriz);segBind('pieMetric','pie',()=>pie(filt()));
 document.getElementById('chipAvg').onclick=()=>{S.avg=!S.avg;document.getElementById('chipAvg').classList.toggle('on',S.avg);safe('Precio por talla',renderTalla)};
@@ -853,21 +917,26 @@ dock.onclick=e=>{try{const b=e.target.closest('button');if(!b)return;if(b.id==='
 function spy(){try{const y=innerHeight*.35;let cur=secs[0];for(const s of secs){if(s.el.getBoundingClientRect().top<=y)cur=s}if(innerHeight+scrollY>=document.body.scrollHeight-4)cur=secs[secs.length-1];secs.forEach(s=>s.b.classList.toggle('on',s===cur))}catch(e){}}
 addEventListener('scroll',spy,{passive:true});
 
+// ---------- notas (se actualizan con la tasa y los días) ----------
+function renderFoot(){document.getElementById('foot').innerHTML=`<b>Notas de datos.</b> <b>Ventas:</b> pestañas LIQUIDACION (dic-25 a nov-26) del archivo de liquidación Menita / Santa Fe (${L.length} renglones mes-talla). <b>Precio unitario</b> = precio de venta por kilo; <b>importe</b> = kg × precio unitario; <b>descuentos</b> = almacenaje + maquila + empaque (caja San Blas) + comisión 3% + <b>flete GDL–Cancún</b> (el que cobró Menita por el viaje a Cancún, sep y oct) + <b>flete LM–GDL</b> ($${nf(LMGDL,2)}/kg vendido de ago a nov, cuando el producto ya está en el frío de Guadalajara; se puede quitar con el filtro); <b>total a facturar</b> = importe − descuentos; <b>precio neto</b> = total a facturar ÷ kg. Promedios ponderados por kg.
+  <br><b>Inventario:</b> kardex del frío de Menita (facturación frío, pestaña RESUMEN FRIO): entradas ${kgf(FRIO.reduce((s,x)=>s+x.ent,0))} kg (incluye inventario inicial de nov-25 y los envíos de dic-26), salidas ${kgf(FRIO.reduce((s,x)=>s+x.sal,0))} kg y saldo actual ${kgf(FRIO[FRIO.length-1].fin)} kg. Se corrigió el resumen sumando a mayo los 3,240 kg que el kardex diario resta a mano (Mayo!G8 = Abril!G38 − 3240) y que el resumen no restaba. <b>Salidas sin liquidar</b> = salidas del frío − kg vendidos; en la temporada son 40,356 kg (40,320 kg salieron el 1-abr sin venta liquidada + 36 kg de ajuste). Con tallas filtradas el inventario sale de la liquidación por talla, porque el frío no separa por talla.
+  <br><b>Costo financiero:</b> crédito a Menita de ${S.dias} días a TIIE + 8.5 = ${nf(S.tasa,2)}% anual (interés simple, base 360 días) = ${nf(finRate()*100,3)}% sobre el total facturado. El filtro “Antes / Después de intereses” cambia el precio neto, el total y las tablas; la tasa y los días se pueden editar.
+  <br>Pendientes de revisar en la liquidación: almacenaje de febrero (tarifa de enero), almacenaje de marzo $7,398 menor que la factura del frío y la salida de 40,320 kg sin venta.`;}
 // ---------- render ----------
 function render(){const eb=document.getElementById('errBox');if(eb)eb.style.display='none';
   syncFilters();const rows=filt();
   safe('Indicadores',()=>kpis(rows));safe('Kg y precios por mes',renderMes);safe('Precio por talla',renderTalla);
   safe('Participación por talla',()=>pie(rows));safe('De la venta a la facturación',()=>cascada(rows));safe('Precio neto por talla',()=>dots(rows));
-  safe('Inventario',renderInv);safe('Resumen por mes',tablaMes);safe('Matriz',matriz);safe('Detalle',detalle);
+  safe('Inventario',renderInv);safe('Notas',renderFoot);safe('Resumen por mes',tablaMes);safe('Matriz',matriz);safe('Detalle',detalle);
   if(FS.wrap)document.getElementById('fsSub').textContent=fTxt();spy()}
 (function init(){
-  let t='blanco';try{const v=localStorage.getItem('gasf-theme');if(v==='navy'||v==='arena')t=v}catch(e){}
+  let t='arena';try{const v=localStorage.getItem('gasf-theme-liq');if(v==='navy'||v==='blanco'||v==='arena')t=v}catch(e){}
   document.documentElement.setAttribute('data-theme',t);document.querySelectorAll('#theme button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
   if(HAS_CHART){Chart.defaults.font.family='Inter'}
   const a=agg(L);
-  document.getElementById('hCorte').textContent=`${MONTHS.length} meses · ${kgf(a.kg)} kg liquidados`;
-  document.getElementById('foot').innerHTML=`<b>Notas de datos.</b> Fuente: pestañas LIQUIDACION (dic-2025 a nov-2026) del archivo de liquidación Menita / Santa Fe, consolidadas en <b>BD_LIQUIDACION_MENITA_SANTA_FE_2026.xlsx</b> (${L.length} renglones mes-talla y ${I.length} de inventario). <b>Precio unitario</b> = precio de venta por kilo de cada liquidación; <b>importe</b> = kg × precio unitario; <b>descuentos</b> = almacenaje + maquila + empaque (caja San Blas) + comisión 3% + flete/custodia; <b>total a facturar</b> = importe − descuentos; <b>precio neto</b> = total a facturar ÷ kg. Los promedios de varios meses o tallas son ponderados por kg. La pestaña "DICIEMBRE" del original corresponde a dic-2025 (inicio de temporada). Las cifras se tomaron tal cual de la liquidación; quedan pendientes de revisar: almacenaje de febrero calculado con la tarifa de enero, noviembre sin flete/custodia capturado y diferencias de inventario contra sistema en noviembre.`;
-  buildFilters();render();
+  document.getElementById('hCorte').textContent=`${kgf(a.kg)} kg liquidados · saldo frío ${kgf(FRIO[FRIO.length-1].fin)} kg`;
+  renderFoot();
+  recalc();buildFilters();render();
   let rz;addEventListener('resize',()=>{clearTimeout(rz);rz=setTimeout(()=>safe('Precio neto por talla',()=>dots(filt())),200)});
 })();
 </script>
